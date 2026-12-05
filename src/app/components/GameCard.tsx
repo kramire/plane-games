@@ -1,4 +1,4 @@
-import type { GameDefinition } from "../app/App.types";
+import type { GameDefinition } from "../App.types";
 import { GameIcon, type GameIconName } from "./GameIcon";
 
 interface Props {

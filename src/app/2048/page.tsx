@@ -9,11 +9,11 @@ import {
 
 import { use2048 } from "./use2048";
 
-import { GameButton } from "@/components/GameButton";
-import { GameHeader } from "@/components/GameHeader";
-import { GameScore } from "@/components/GameScore";
+import { GameButton } from "../components/GameButton";
+import { GameHeader } from "../components/GameHeader";
+import { GameScore } from "../components/GameScore";
 import { Board } from "./components/Board";
-import { GameOverlay } from "@/components/GameOverlay";
+import { GameOverlay } from "../components/GameOverlay";
 
 export default function Game2048Page() {
   const {

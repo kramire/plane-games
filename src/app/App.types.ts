@@ -1,4 +1,4 @@
-import { GameIconName } from "../components/GameIcon";
+import { GameIconName } from "./components/GameIcon";
 
 export type GameId =
   | "solitaire"

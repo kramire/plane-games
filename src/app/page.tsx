@@ -1,6 +1,6 @@
 
 import { games } from "./App.constants";
-import { GameCard } from "../components/GameCard";
+import { GameCard } from "./components/GameCard";
 import {
   Settings,
   Wifi,
