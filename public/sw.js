@@ -1,5 +1,5 @@
 
-const VERSION = "v1";
+const VERSION = "v2";
 
 const STATIC_CACHE = `plane-games-static-${VERSION}`;
 const PAGE_CACHE = `plane-games-pages-${VERSION}`;
@@ -62,6 +62,7 @@ async function cacheResponse(cacheName, request, response) {
   }
 }
 
+
 async function networkFirst(request) {
   const cache = await caches.open(PAGE_CACHE);
 
@@ -72,18 +73,34 @@ async function networkFirst(request) {
 
     return response;
   } catch {
+    // First check the runtime page cache.
     const cachedResponse = await cache.match(request);
 
     if (cachedResponse) {
       return cachedResponse;
     }
 
+    // Navigation fallback: also check the static cache.
+    // The home page is precached during installation.
     if (request.mode === "navigate") {
+      const staticCache = await caches.open(STATIC_CACHE);
+
+      const cachedAppPage = await staticCache.match(request, {
+        ignoreVary: true,
+      });
+
+      if (cachedAppPage) {
+        return cachedAppPage;
+      }
+
+      // Last resort: show the offline fallback.
       return (
         (await caches.match("/offline.html")) ||
         new Response("You are offline.", {
           status: 503,
-          headers: { "Content-Type": "text/plain" },
+          headers: {
+            "Content-Type": "text/plain",
+          },
         })
       );
     }
@@ -91,6 +108,7 @@ async function networkFirst(request) {
     throw new Error("Resource unavailable offline");
   }
 }
+
 
 async function cacheFirst(request) {
   const cache = await caches.open(STATIC_CACHE);
