@@ -1,11 +1,16 @@
 
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import ServiceWorkerRegistration from "./components/pwa/ServiceWorkerRegistration";
 
 export const metadata: Metadata = {
-  title: "Pocket Arcade",
+  title: "Plane Games",
   description: "A little fun, wherever you are.",
-  applicationName: "Pocket Arcade",
+  applicationName: "Plane Games",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icons/plane-games.svg",
+  },
 };
 
 export const viewport: Viewport = {
@@ -22,7 +27,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="light">
-      <body>{children}</body>
+      <body>
+        {children}
+        <ServiceWorkerRegistration />
+      </body>
     </html>
   );
 }

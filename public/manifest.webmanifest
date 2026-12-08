@@ -1,0 +1,21 @@
+
+{
+  "id": "/",
+  "name": "Plane Games",
+  "short_name": "Plane Games",
+  "description": "A little fun, wherever you are.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
+  "icons": [
+    {
+      "src": "/icons/plane-games.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
