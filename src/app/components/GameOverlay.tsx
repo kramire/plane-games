@@ -4,7 +4,7 @@ import { GameButton } from "./GameButton";
 
 interface Props {
   title: string;
-  description: string;
+  description?: string;
   primaryLabel: string;
   onPrimary: () => void;
   onSecondary?: () => void;
@@ -30,10 +30,10 @@ export function GameOverlay({
           {title}
         </h2>
 
-        <p className="text-[13px] text-[#858b7e]">
+        {description && <p className="text-[13px] text-[#858b7e]">
           {description}
         </p>
-
+        }
         <GameButton
           variant="primary"
           onClick={onPrimary}
