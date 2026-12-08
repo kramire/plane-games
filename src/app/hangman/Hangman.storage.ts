@@ -1,20 +1,19 @@
-
-import type { HangmanState } from "./Hangman.types";
+import type { HangmanState } from "./Hangman.types"
 
 interface SavedGame {
-  version: 1;
-  game: HangmanState;
+  version: 1
+  game: HangmanState
 }
 
-const STORAGE_KEY = "offline-games-hangman";
+const STORAGE_KEY = "offline-games-hangman"
 
 export function loadGame(): HangmanState | null {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(STORAGE_KEY)
 
-    if (!saved) return null;
+    if (!saved) return null
 
-    const parsed: unknown = JSON.parse(saved);
+    const parsed: unknown = JSON.parse(saved)
 
     if (
       typeof parsed !== "object" ||
@@ -23,10 +22,10 @@ export function loadGame(): HangmanState | null {
       !("game" in parsed) ||
       parsed.version !== 1
     ) {
-      return null;
+      return null
     }
 
-    const game = parsed.game as HangmanState;
+    const game = parsed.game as HangmanState
 
     if (
       typeof game.word !== "string" ||
@@ -39,12 +38,12 @@ export function loadGame(): HangmanState | null {
       typeof game.maxWrongGuesses !== "number" ||
       !["playing", "won", "lost"].includes(game.status)
     ) {
-      return null;
+      return null
     }
 
-    return game;
+    return game
   } catch {
-    return null;
+    return null
   }
 }
 
@@ -53,12 +52,9 @@ export function saveGame(game: HangmanState): void {
     const saved: SavedGame = {
       version: 1,
       game,
-    };
+    }
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(saved)
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
   } catch {
     // Storage may be unavailable or full.
     // The game should remain playable regardless.
@@ -67,7 +63,7 @@ export function saveGame(game: HangmanState): void {
 
 export function clearSavedGame(): void {
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY)
   } catch {
     // Ignore storage errors.
   }

@@ -1,5 +1,4 @@
-
-import type { WordCategory } from "./Hangman.types";
+import type { WordCategory } from "./Hangman.types"
 
 export const CATEGORIES: Array<WordCategory> = [
   "Animals",
@@ -12,4 +11,4 @@ export const CATEGORIES: Array<WordCategory> = [
   "Entertainment",
   "Everyday Life",
   "General Knowledge",
-];
+]

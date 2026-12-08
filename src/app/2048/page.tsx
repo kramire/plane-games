@@ -1,76 +1,58 @@
+"use client"
 
-"use client";
+import { useRef } from "react"
+import { RotateCcw, Undo2 } from "lucide-react"
 
-import { useRef } from "react";
-import {
-  RotateCcw,
-  Undo2,
-} from "lucide-react";
+import { use2048 } from "./use2048"
 
-import { use2048 } from "./use2048";
-
-import { GameButton } from "../components/GameButton";
-import { GameHeader } from "../components/GameHeader";
-import { GameScore } from "../components/GameScore";
-import { Board } from "./components/Board";
-import { GameOverlay } from "../components/GameOverlay";
+import { GameButton } from "../components/GameButton"
+import { GameHeader } from "../components/GameHeader"
+import { GameScore } from "../components/GameScore"
+import { Board } from "./components/Board"
+import { GameOverlay } from "../components/GameOverlay"
 
 export default function Game2048Page() {
-  const {
-    game,
-    isReady,
-    move,
-    undo,
-    restart,
-    continueGame,
-  } = use2048();
+  const { game, isReady, move, undo, restart, continueGame } = use2048()
 
   const touchStart = useRef<{
-    x: number;
-    y: number;
-  } | null>(null);
+    x: number
+    y: number
+  } | null>(null)
 
-  function handleTouchStart(
-    event: React.TouchEvent<HTMLDivElement>
-  ) {
-    const touch = event.touches[0];
+  function handleTouchStart(event: React.TouchEvent<HTMLDivElement>) {
+    const touch = event.touches[0]
 
     touchStart.current = {
       x: touch.clientX,
       y: touch.clientY,
-    };
+    }
   }
 
-  function handleTouchEnd(
-    event: React.TouchEvent<HTMLDivElement>
-  ) {
-    if (!touchStart.current) return;
+  function handleTouchEnd(event: React.TouchEvent<HTMLDivElement>) {
+    if (!touchStart.current) return
 
-    const touch = event.changedTouches[0];
+    const touch = event.changedTouches[0]
 
-    const deltaX = touch.clientX - touchStart.current.x;
-    const deltaY = touch.clientY - touchStart.current.y;
+    const deltaX = touch.clientX - touchStart.current.x
+    const deltaY = touch.clientY - touchStart.current.y
 
-    touchStart.current = null;
+    touchStart.current = null
 
     if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 30) {
-      return;
+      return
     }
 
     if (Math.abs(deltaX) > Math.abs(deltaY)) {
-      move(deltaX > 0 ? "right" : "left");
+      move(deltaX > 0 ? "right" : "left")
     } else {
-      move(deltaY > 0 ? "down" : "up");
+      move(deltaY > 0 ? "down" : "up")
     }
   }
 
   return (
     <main className="game-page">
       <div className="game-content">
-        <GameHeader
-          title="2048"
-          subtitle="Join the numbers. Reach 2048."
-        />
+        <GameHeader title="2048" subtitle="Join the numbers. Reach 2048." />
 
         <GameScore
           score={game.score}
@@ -104,11 +86,8 @@ export default function Game2048Page() {
           )}
         </Board>
 
-        <div className="mt-5 flex gap-3 w-full">
-          <GameButton
-            onClick={undo}
-            disabled={!game.canUndo || !isReady}
-          >
+        <div className="mt-5 flex w-full gap-3">
+          <GameButton onClick={undo} disabled={!game.canUndo || !isReady}>
             <Undo2 size={17} />
             Undo
           </GameButton>
@@ -129,5 +108,5 @@ export default function Game2048Page() {
         </p>
       </div>
     </main>
-  );
+  )
 }

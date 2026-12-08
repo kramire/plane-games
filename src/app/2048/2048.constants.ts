@@ -10,4 +10,4 @@ export const TILE_COLORS: Record<number, string> = {
   512: "bg-[#cbb34e] text-white",
   1024: "bg-[#8eaa86] text-white",
   2048: "bg-[#718d6c] text-white",
-};
+}

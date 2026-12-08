@@ -1,15 +1,11 @@
-
-import { MAX_WRONG_GUESSES } from "../Hangman.logic";
+import { MAX_WRONG_GUESSES } from "../Hangman.logic"
 
 interface Props {
-  wrongGuesses: number;
+  wrongGuesses: number
 }
 
 export function Drawing({ wrongGuesses }: Props) {
-  const visibleParts = Math.min(
-    Math.max(wrongGuesses, 0),
-    MAX_WRONG_GUESSES
-  );
+  const visibleParts = Math.min(Math.max(wrongGuesses, 0), MAX_WRONG_GUESSES)
 
   const parts = [
     // 1. Head
@@ -183,10 +179,10 @@ export function Drawing({ wrongGuesses }: Props) {
         fill="freeze"
       />
     </path>,
-  ];
+  ]
 
   return (
-    <div className="flex items-center justify-center rounded-lg bg-[#f0f0e9] p-5 w-full">
+    <div className="flex w-full items-center justify-center rounded-lg bg-[#f0f0e9] p-5">
       <svg
         viewBox="0 0 240 210"
         className="h-52 w-full max-w-[260px]"
@@ -208,5 +204,5 @@ export function Drawing({ wrongGuesses }: Props) {
         {parts.slice(0, visibleParts)}
       </svg>
     </div>
-  );
+  )
 }

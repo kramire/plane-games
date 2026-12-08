@@ -1,37 +1,32 @@
+"use client"
 
-"use client";
+import { useEffect } from "react"
+import { RotateCcw, Lightbulb, Trophy } from "lucide-react"
 
-import { useEffect } from "react";
-import { RotateCcw, Lightbulb, Trophy } from "lucide-react";
+import { useHangman } from "./useHangman"
 
-import { useHangman } from "./useHangman";
+import { Drawing } from "./components/Drawing"
+import { WordDisplay } from "./components/WordDisplay"
+import { Keyboard } from "./components/Keyboard"
 
-import { Drawing } from "./components/Drawing";
-import { WordDisplay } from "./components/WordDisplay";
-import { Keyboard } from "./components/Keyboard";
+import { GameHeader } from "../components/GameHeader"
+import { GameButton } from "../components/GameButton"
 
-import { GameHeader } from "../components/GameHeader";
-import { GameButton } from "../components/GameButton";
-
-import { HINT_UNLOCK_GUESSES } from "./Hangman.logic";
-import { GameScore } from "../components/GameScore";
+import { HINT_UNLOCK_GUESSES } from "./Hangman.logic"
+import { GameScore } from "../components/GameScore"
 
 export default function GameHangmanPage() {
-  const { game, isReady, guess, newGame } = useHangman();
+  const { game, isReady, guess, newGame } = useHangman()
 
   // Physical keyboard support
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey
-      ) {
-        return;
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return
       }
 
       if (event.target instanceof HTMLElement) {
-        const tag = event.target.tagName;
+        const tag = event.target.tagName
 
         if (
           tag === "INPUT" ||
@@ -39,36 +34,35 @@ export default function GameHangmanPage() {
           tag === "SELECT" ||
           event.target.isContentEditable
         ) {
-          return;
+          return
         }
       }
 
       if (/^[a-zA-Z]$/.test(event.key)) {
-        guess(event.key);
+        guess(event.key)
       }
     }
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown)
 
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [guess]);
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [guess])
 
   if (!isReady || !game) {
     return (
       <main className="grid min-h-screen place-items-center text-sm text-[#858b7e]">
         Preparing your game...
       </main>
-    );
+    )
   }
 
-  const isWon = game.status === "won";
-  const isLost = game.status === "lost";
-  const isFinished = isWon || isLost;
+  const isWon = game.status === "won"
+  const isLost = game.status === "lost"
+  const isFinished = isWon || isLost
 
-  const showHint =
-    game.wrongGuesses >= HINT_UNLOCK_GUESSES;
+  const showHint = game.wrongGuesses >= HINT_UNLOCK_GUESSES
 
   return (
     <main className="game-page">
@@ -80,18 +74,15 @@ export default function GameHangmanPage() {
         />
 
         {/* Score */}
-        <GameScore
-          score={game.score}
-          bestScore={game.bestScore}
-        />
+        <GameScore score={game.score} bestScore={game.bestScore} />
 
         {/* Category and difficulty */}
-        <div className="mb-3 flex items-center justify-between w-full">
+        <div className="mb-3 flex w-full items-center justify-between">
           <span className="rounded-full bg-[#e8ede7] px-3 py-1.5 text-xs font-semibold text-[#71836b]">
             {game.category}
           </span>
 
-          <span className="text-xs font-semibold capitalize text-[#858b7e]">
+          <span className="text-xs font-semibold text-[#858b7e] capitalize">
             {game.difficulty}
           </span>
         </div>
@@ -100,10 +91,8 @@ export default function GameHangmanPage() {
         <Drawing wrongGuesses={game.wrongGuesses} />
 
         {/* Remaining guesses */}
-        <div className="flex items-center justify-between w-full">
-          <span className="text-sm text-[#858b7e]">
-            Incorrect guesses
-          </span>
+        <div className="flex w-full items-center justify-between">
+          <span className="text-sm text-[#858b7e]">Incorrect guesses</span>
 
           <span className="text-sm font-bold text-[#454d41]">
             {game.wrongGuesses} / {game.maxWrongGuesses}
@@ -121,35 +110,25 @@ export default function GameHangmanPage() {
 
         {/* Hint */}
         {showHint && (
-          <div className="mb-6 flex items-start gap-3 rounded-xl bg-[#f0f0e9] p-4 w-full">
-            <Lightbulb
-              size={19}
-              className="mt-0.5 shrink-0 text-[#9b9b69]"
-            />
+          <div className="mb-6 flex w-full items-start gap-3 rounded-xl bg-[#f0f0e9] p-4">
+            <Lightbulb size={19} className="mt-0.5 shrink-0 text-[#9b9b69]" />
 
             <div>
               <p className="mb-1 text-[10px] font-bold tracking-widest text-[#898e82]">
                 HINT
               </p>
-              <p className="text-sm text-[#62695d]">
-                {game.hint}
-              </p>
+              <p className="text-sm text-[#62695d]">{game.hint}</p>
             </div>
           </div>
         )}
 
         {/* Result */}
         {isFinished && (
-          <div className="mb-5 rounded-2xl bg-[#e8ede7] p-5 text-center w-full">
+          <div className="mb-5 w-full rounded-2xl bg-[#e8ede7] p-5 text-center">
             {isWon ? (
               <>
-                <Trophy
-                  size={30}
-                  className="mx-auto mb-2 text-[#71836b]"
-                />
-                <h2 className="text-xl font-bold text-[#454d41]">
-                  Fantastic!
-                </h2>
+                <Trophy size={30} className="mx-auto mb-2 text-[#71836b]" />
+                <h2 className="text-xl font-bold text-[#454d41]">Fantastic!</h2>
                 <p className="mt-1 text-sm text-[#71836b]">
                   You guessed the word!
                 </p>
@@ -160,16 +139,13 @@ export default function GameHangmanPage() {
                   Better luck next time!
                 </h2>
                 <p className="mt-2 text-sm text-[#71836b]">
-                  The word was{" "}
-                  <strong>{game.word}</strong>
+                  The word was <strong>{game.word}</strong>
                 </p>
               </>
             )}
 
             <p className="mt-2 text-sm font-semibold text-[#454d41]">
-              {isWon
-                ? `+${game.score} points`
-                : "Keep practicing!"}
+              {isWon ? `+${game.score} points` : "Keep practicing!"}
             </p>
           </div>
         )}
@@ -186,11 +162,7 @@ export default function GameHangmanPage() {
 
         {/* Restart */}
         {isFinished && (
-          <GameButton
-            variant="primary"
-            onClick={newGame}
-            className="w-full"
-          >
+          <GameButton variant="primary" onClick={newGame} className="w-full">
             <RotateCcw size={17} />
             Play again
           </GameButton>
@@ -201,5 +173,5 @@ export default function GameHangmanPage() {
         </p>
       </div>
     </main>
-  );
+  )
 }

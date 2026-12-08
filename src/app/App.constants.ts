@@ -1,5 +1,4 @@
-
-import type { GameDefinition } from "./App.types";
+import type { GameDefinition } from "./App.types"
 
 export const games: Array<GameDefinition> = [
   {
@@ -56,4 +55,4 @@ export const games: Array<GameDefinition> = [
     accent: "#E8EFE7",
     isLive: false,
   },
-];
+]

@@ -1,11 +1,6 @@
+"use client"
 
-"use client";
-
-import {
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import { useCallback, useEffect, useState } from "react"
 
 import type {
   SudokuBoard,
@@ -13,21 +8,13 @@ import type {
   SudokuDifficulty,
   SudokuGameState,
   SudokuSnapshot,
-} from "./Sudoku.types";
+} from "./Sudoku.types"
 
-import {
-  MAX_HINTS,
-} from "./Sudoku.constants";
+import { MAX_HINTS } from "./Sudoku.constants"
 
-import {
-  generateSudokuPuzzle,
-} from "./Sudoku.generator";
+import { generateSudokuPuzzle } from "./Sudoku.generator"
 
-import {
-  findMistakes,
-  isPuzzleSolved,
-  getCandidates,
-} from "./Sudoku.logic";
+import { findMistakes, isPuzzleSolved, getCandidates } from "./Sudoku.logic"
 
 import {
   cloneBoard,
@@ -36,12 +23,9 @@ import {
   createEmptyNotes,
   getRelatedCells,
   isGivenCell,
-} from "./Sudoku.utils";
+} from "./Sudoku.utils"
 
-import {
-  loadSudokuGame,
-  saveSudokuGame,
-} from "./Sudoku.storage";
+import { loadSudokuGame, saveSudokuGame } from "./Sudoku.storage"
 
 /**
  * Creates an empty initial state while the saved game loads.
@@ -60,16 +44,14 @@ function createInitialState(): SudokuGameState {
     status: "playing",
     canUndo: false,
     previousState: null,
-  };
+  }
 }
 
 /**
  * Creates a new Sudoku game.
  */
-function createNewGame(
-  difficulty: SudokuDifficulty
-): SudokuGameState {
-  const { puzzle, solution } = generateSudokuPuzzle(difficulty);
+function createNewGame(difficulty: SudokuDifficulty): SudokuGameState {
+  const { puzzle, solution } = generateSudokuPuzzle(difficulty)
 
   return {
     puzzle,
@@ -84,14 +66,14 @@ function createNewGame(
     status: "playing",
     canUndo: false,
     previousState: null,
-  };
+  }
 }
 
 /**
  * Restores a saved game.
  */
 function restoreGame(
-  saved: NonNullable<ReturnType<typeof loadSudokuGame>>
+  saved: NonNullable<ReturnType<typeof loadSudokuGame>>,
 ): SudokuGameState {
   return {
     ...saved,
@@ -103,22 +85,20 @@ function restoreGame(
     isPencilMode: false,
     canUndo: false,
     previousState: null,
-  };
+  }
 }
 
 /**
  * Creates an undo snapshot.
  */
-function createSnapshot(
-  game: SudokuGameState
-): SudokuSnapshot {
+function createSnapshot(game: SudokuGameState): SudokuSnapshot {
   return {
     board: cloneBoard(game.board),
     notes: cloneNotes(game.notes),
     mistakes: [...game.mistakes],
     hintsUsed: game.hintsUsed,
     status: game.status,
-  };
+  }
 }
 
 /**
@@ -127,75 +107,67 @@ function createSnapshot(
 function removeNotesFromRelatedCells(
   notes: SudokuGameState["notes"],
   position: SudokuCellPosition,
-  value: number
+  value: number,
 ) {
-  const nextNotes = cloneNotes(notes);
+  const nextNotes = cloneNotes(notes)
 
   for (const related of getRelatedCells(position)) {
-    const { row, col } = related;
+    const { row, col } = related
 
-    nextNotes[row][col] = nextNotes[row][col].filter(
-      (note) => note !== value
-    );
+    nextNotes[row][col] = nextNotes[row][col].filter((note) => note !== value)
   }
 
-  return nextNotes;
+  return nextNotes
 }
 
 export function useSudoku() {
-  const [game, setGame] = useState<SudokuGameState>(
-    createInitialState
-  );
+  const [game, setGame] = useState<SudokuGameState>(createInitialState)
 
-  const [isReady, setIsReady] = useState(false);
+  const [isReady, setIsReady] = useState(false)
 
   // Load saved progress after mounting.
   useEffect(() => {
-    const saved = loadSudokuGame();
+    const saved = loadSudokuGame()
 
     if (saved) {
       // Intentional hydration update: localStorage is only
       // available on the client, after the initial render.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setGame(restoreGame(saved));
+      setGame(restoreGame(saved))
     }
 
-     
-    setIsReady(true);
-  }, []);
+    setIsReady(true)
+  }, [])
 
   // Save whenever the game changes.
   useEffect(() => {
-    if (!isReady) return;
+    if (!isReady) return
 
-    saveSudokuGame(game);
-  }, [game, isReady]);
+    saveSudokuGame(game)
+  }, [game, isReady])
 
   /**
    * Selects a cell.
    */
-  const selectCell = useCallback(
-    (position: SudokuCellPosition) => {
-      if (
-        position.row < 0 ||
-        position.row > 8 ||
-        position.col < 0 ||
-        position.col > 8
-      ) {
-        return;
+  const selectCell = useCallback((position: SudokuCellPosition) => {
+    if (
+      position.row < 0 ||
+      position.row > 8 ||
+      position.col < 0 ||
+      position.col > 8
+    ) {
+      return
+    }
+
+    setGame((current) => {
+      if (current.status !== "playing") return current
+
+      return {
+        ...current,
+        selectedCell: position,
       }
-
-      setGame((current) => {
-        if (current.status !== "playing") return current;
-
-        return {
-          ...current,
-          selectedCell: position,
-        };
-      });
-    },
-    []
-  );
+    })
+  }, [])
 
   /**
    * Toggles pencil mode.
@@ -204,85 +176,78 @@ export function useSudoku() {
     setGame((current) => ({
       ...current,
       isPencilMode: !current.isPencilMode,
-    }));
-  }, []);
+    }))
+  }, [])
 
   /**
    * Enters a number or adds/removes a pencil note.
    */
   const enterNumber = useCallback((value: number) => {
     if (!Number.isInteger(value) || value < 1 || value > 9) {
-      return;
+      return
     }
 
     setGame((current) => {
-      const position = current.selectedCell;
+      const position = current.selectedCell
 
       if (
         !position ||
         current.status !== "playing" ||
         isGivenCell(current.puzzle, position)
       ) {
-        return current;
+        return current
       }
 
-      const { row, col } = position;
+      const { row, col } = position
 
       // Pencil mode: toggle a note.
       if (current.isPencilMode) {
         if (current.board[row][col] !== 0) {
-          return current;
+          return current
         }
 
-        const previous = createSnapshot(current);
-        const nextNotes = cloneNotes(current.notes);
+        const previous = createSnapshot(current)
+        const nextNotes = cloneNotes(current.notes)
 
-        const existing = nextNotes[row][col];
+        const existing = nextNotes[row][col]
 
         nextNotes[row][col] = existing.includes(value)
           ? existing.filter((note) => note !== value)
-          : [...existing, value].sort((a, b) => a - b);
+          : [...existing, value].sort((a, b) => a - b)
 
         return {
           ...current,
           notes: nextNotes,
           canUndo: true,
           previousState: previous,
-        };
+        }
       }
 
       // Normal mode: enter a number.
       if (current.board[row][col] === value) {
-        return current;
+        return current
       }
 
-      const previous = createSnapshot(current);
-      const nextBoard = cloneBoard(current.board);
+      const previous = createSnapshot(current)
+      const nextBoard = cloneBoard(current.board)
 
-      nextBoard[row][col] = value as SudokuBoard[number][number];
+      nextBoard[row][col] = value as SudokuBoard[number][number]
 
       // Remove the entered number from related pencil notes.
       const nextNotes = removeNotesFromRelatedCells(
         current.notes,
         position,
-        value
-      );
+        value,
+      )
 
       // Clear notes from the newly filled cell.
-      nextNotes[row][col] = [];
+      nextNotes[row][col] = []
 
-      const mistakes = findMistakes(
-        nextBoard,
-        current.puzzle,
-        current.solution
-      );
+      const mistakes = findMistakes(nextBoard, current.puzzle, current.solution)
 
-      const status = isPuzzleSolved(
-        nextBoard,
-        current.solution
-      )
+      const status = isPuzzleSolved(nextBoard, current.solution)
         ? "completed"
-        : "playing";
+        : "playing"
 
       return {
         ...current,
@@ -292,46 +257,42 @@ export function useSudoku() {
         status,
         canUndo: true,
         previousState: previous,
-      };
-    });
-  }, []);
+      }
+    })
+  }, [])
 
   /**
    * Erases a number or clears pencil notes.
    */
   const eraseCell = useCallback(() => {
     setGame((current) => {
-      const position = current.selectedCell;
+      const position = current.selectedCell
 
       if (
         !position ||
         current.status !== "playing" ||
         isGivenCell(current.puzzle, position)
       ) {
-        return current;
+        return current
       }
 
-      const { row, col } = position;
+      const { row, col } = position
 
       if (
         current.board[row][col] === 0 &&
         current.notes[row][col].length === 0
       ) {
-        return current;
+        return current
       }
 
-      const previous = createSnapshot(current);
-      const nextBoard = cloneBoard(current.board);
-      const nextNotes = cloneNotes(current.notes);
+      const previous = createSnapshot(current)
+      const nextBoard = cloneBoard(current.board)
+      const nextNotes = cloneNotes(current.notes)
 
-      nextBoard[row][col] = 0;
-      nextNotes[row][col] = [];
+      nextBoard[row][col] = 0
+      nextNotes[row][col] = []
 
-      const mistakes = findMistakes(
-        nextBoard,
-        current.puzzle,
-        current.solution
-      );
+      const mistakes = findMistakes(nextBoard, current.puzzle, current.solution)
 
       return {
         ...current,
@@ -340,16 +301,16 @@ export function useSudoku() {
         mistakes,
         canUndo: true,
         previousState: previous,
-      };
-    });
-  }, []);
+      }
+    })
+  }, [])
 
   /**
    * Reveals the correct number in the selected cell.
    */
   const useHint = useCallback(() => {
     setGame((current) => {
-      const position = current.selectedCell;
+      const position = current.selectedCell
 
       if (
         !position ||
@@ -357,44 +318,35 @@ export function useSudoku() {
         current.hintsUsed >= MAX_HINTS ||
         isGivenCell(current.puzzle, position)
       ) {
-        return current;
+        return current
       }
 
-      const { row, col } = position;
+      const { row, col } = position
 
       // Don't spend a hint on an already correct cell.
-      if (
-        current.board[row][col] === current.solution[row][col]
-      ) {
-        return current;
+      if (current.board[row][col] === current.solution[row][col]) {
+        return current
       }
 
-      const previous = createSnapshot(current);
-      const nextBoard = cloneBoard(current.board);
-      const value = current.solution[row][col];
+      const previous = createSnapshot(current)
+      const nextBoard = cloneBoard(current.board)
+      const value = current.solution[row][col]
 
-      nextBoard[row][col] = value;
+      nextBoard[row][col] = value
 
       const nextNotes = removeNotesFromRelatedCells(
         current.notes,
         position,
-        value
-      );
-
-      nextNotes[row][col] = [];
-
-      const mistakes = findMistakes(
-        nextBoard,
-        current.puzzle,
-        current.solution
-      );
-
-      const status = isPuzzleSolved(
-        nextBoard,
-        current.solution
+        value,
       )
+
+      nextNotes[row][col] = []
+
+      const mistakes = findMistakes(nextBoard, current.puzzle, current.solution)
+
+      const status = isPuzzleSolved(nextBoard, current.solution)
         ? "completed"
-        : "playing";
+        : "playing"
 
       return {
         ...current,
@@ -405,18 +357,18 @@ export function useSudoku() {
         status,
         canUndo: true,
         previousState: previous,
-      };
-    });
-  }, []);
+      }
+    })
+  }, [])
 
   /**
    * Undoes the previous game action.
    */
   const undo = useCallback(() => {
     setGame((current) => {
-      if (!current.previousState) return current;
+      if (!current.previousState) return current
 
-      const previous = current.previousState;
+      const previous = current.previousState
 
       return {
         ...current,
@@ -427,34 +379,33 @@ export function useSudoku() {
         status: previous.status,
         canUndo: false,
         previousState: null,
-      };
-    });
-  }, []);
+      }
+    })
+  }, [])
 
   /**
    * Starts a new game.
    */
   const newGame = useCallback((difficulty: SudokuDifficulty) => {
-    setGame(createNewGame(difficulty));
-  }, []);
+    setGame(createNewGame(difficulty))
+  }, [])
 
   /**
    * Returns possible candidates for the selected cell.
    */
   const getSelectedCandidates = useCallback(() => {
-    if (!game.selectedCell) return [];
+    if (!game.selectedCell) return []
 
-    return getCandidates(game.board, game.selectedCell);
-  }, [game.board, game.selectedCell]);
+    return getCandidates(game.board, game.selectedCell)
+  }, [game.board, game.selectedCell])
 
   /**
    * Returns whether a position contains an original clue.
    */
   const isGiven = useCallback(
-    (position: SudokuCellPosition) =>
-      isGivenCell(game.puzzle, position),
-    [game.puzzle]
-  );
+    (position: SudokuCellPosition) => isGivenCell(game.puzzle, position),
+    [game.puzzle],
+  )
 
   return {
     game,
@@ -469,5 +420,5 @@ export function useSudoku() {
     newGame,
     getSelectedCandidates,
     isGiven,
-  };
+  }
 }

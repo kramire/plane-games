@@ -1,8 +1,7 @@
-
 interface Props {
-  word: string;
-  guessedLetters: Array<string>;
-  revealAll?: boolean;
+  word: string
+  guessedLetters: Array<string>
+  revealAll?: boolean
 }
 
 export function WordDisplay({
@@ -16,8 +15,7 @@ export function WordDisplay({
       aria-label="Hidden word"
     >
       {word.split("").map((letter, index) => {
-        const revealed =
-          revealAll || guessedLetters.includes(letter);
+        const revealed = revealAll || guessedLetters.includes(letter)
 
         return (
           <div
@@ -28,8 +26,8 @@ export function WordDisplay({
               {revealed ? letter : ""}
             </span>
           </div>
-        );
+        )
       })}
     </div>
-  );
+  )
 }

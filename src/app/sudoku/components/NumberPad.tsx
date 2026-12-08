@@ -1,23 +1,22 @@
+"use client"
 
-"use client";
-
-import type { SudokuBoard } from "../Sudoku.types";
+import type { SudokuBoard } from "../Sudoku.types"
 
 interface Props {
-  board: SudokuBoard;
-  onSelectNumber: (value: number) => void;
+  board: SudokuBoard
+  onSelectNumber: (value: number) => void
 }
 
 export function NumberPad({ board, onSelectNumber }: Props) {
   function getCount(value: number) {
-    return board.flat().filter((cell) => cell === value).length;
+    return board.flat().filter((cell) => cell === value).length
   }
 
   return (
-    <div className="grid grid-cols-9 gap-1.5 w-full">
+    <div className="grid w-full grid-cols-9 gap-1.5">
       {Array.from({ length: 9 }, (_, index) => {
-        const value = index + 1;
-        const completed = getCount(value) === 9;
+        const value = index + 1
+        const completed = getCount(value) === 9
 
         return (
           <button
@@ -26,21 +25,12 @@ export function NumberPad({ board, onSelectNumber }: Props) {
             disabled={completed}
             onClick={() => onSelectNumber(value)}
             aria-label={`Enter ${value}`}
-            className="
-              flex aspect-[0.85] items-center justify-center
-              rounded-lg
-              bg-[#eeefe8]
-              text-lg font-semibold text-[#647b5e]
-              transition-all duration-150
-              hover:bg-[#e2e8dc]
-              active:scale-95
-              disabled:opacity-30
-            "
+            className="flex aspect-[0.85] items-center justify-center rounded-lg bg-[#eeefe8] text-lg font-semibold text-[#647b5e] transition-all duration-150 hover:bg-[#e2e8dc] active:scale-95 disabled:opacity-30"
           >
             {value}
           </button>
-        );
+        )
       })}
     </div>
-  );
+  )
 }

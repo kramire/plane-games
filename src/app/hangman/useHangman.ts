@@ -1,67 +1,57 @@
+"use client"
 
-"use client";
+import { useCallback, useEffect, useState } from "react"
 
-import { useCallback, useEffect, useState } from "react";
+import type { HangmanState } from "./Hangman.types"
 
-import type {
-  HangmanState,
-} from "./Hangman.types";
+import { createGame, guessLetter, startNewGame } from "./Hangman.logic"
 
-import {
-  createGame,
-  guessLetter,
-  startNewGame,
-} from "./Hangman.logic";
-
-import {
-  loadGame,
-  saveGame,
-} from "./Hangman.storage";
+import { loadGame, saveGame } from "./Hangman.storage"
 
 interface UseHangmanReturn {
-  game: HangmanState | null;
-  isReady: boolean;
-  guess: (letter: string) => void;
-  newGame: () => void;
+  game: HangmanState | null
+  isReady: boolean
+  guess: (letter: string) => void
+  newGame: () => void
 }
 
 export function useHangman(): UseHangmanReturn {
-  const [game, setGame] = useState<HangmanState | null>(null);
-  const [isReady, setIsReady] = useState(false);
+  const [game, setGame] = useState<HangmanState | null>(null)
+  const [isReady, setIsReady] = useState(false)
 
   useEffect(() => {
-    const savedGame = loadGame();
+    const savedGame = loadGame()
 
-    setGame(savedGame ?? createGame());
-    setIsReady(true);
-  }, []);
+    setGame(savedGame ?? createGame())
+    setIsReady(true)
+  }, [])
 
   useEffect(() => {
-    if (!isReady || !game) return;
+    if (!isReady || !game) return
 
-    saveGame(game);
-  }, [game, isReady]);
+    saveGame(game)
+  }, [game, isReady])
 
   const guess = useCallback((letter: string) => {
     setGame((current) => {
-      if (!current) return current;
+      if (!current) return current
 
-      return guessLetter(current, letter);
-    });
-  }, []);
+      return guessLetter(current, letter)
+    })
+  }, [])
 
   const newGame = useCallback(() => {
     setGame((current) => {
-      if (!current) return current;
+      if (!current) return current
 
-      return startNewGame(current);
-    });
-  }, []);
+      return startNewGame(current)
+    })
+  }, [])
 
   return {
     game,
     isReady,
     guess,
     newGame,
-  };
+  }
 }

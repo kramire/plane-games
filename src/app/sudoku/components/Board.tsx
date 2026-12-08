@@ -1,25 +1,24 @@
-
-"use client";
+"use client"
 
 import type {
   SudokuBoard as SudokuBoardType,
   SudokuCellPosition,
   SudokuNotes,
-} from "../Sudoku.types";
+} from "../Sudoku.types"
 
-import { Cell } from "./Cell";
+import { Cell } from "./Cell"
 
 interface Props {
-  board: SudokuBoardType;
-  puzzle: SudokuBoardType;
-  notes: SudokuNotes;
-  selectedCell: SudokuCellPosition | null;
+  board: SudokuBoardType
+  puzzle: SudokuBoardType
+  notes: SudokuNotes
+  selectedCell: SudokuCellPosition | null
   mistakes: Array<{
-    row: number;
-    col: number;
-    value: number;
-  }>;
-  onSelectCell: (position: SudokuCellPosition) => void;
+    row: number
+    col: number
+    value: number
+  }>
+  onSelectCell: (position: SudokuCellPosition) => void
 }
 
 export function Board({
@@ -30,39 +29,28 @@ export function Board({
   mistakes,
   onSelectCell,
 }: Props) {
-  function isMistake(
-    row: number,
-    col: number
-  ): boolean {
+  function isMistake(row: number, col: number): boolean {
     return mistakes.some(
-      (mistake) =>
-        mistake.row === row && mistake.col === col
-    );
+      (mistake) => mistake.row === row && mistake.col === col,
+    )
   }
 
   return (
     <div
       role="group"
       aria-label="Sudoku board"
-      className="
-        w-full overflow-hidden
-        rounded-[5px]
-        border-2 border-[#aeb9a5]
-        bg-[#aeb9a5]
-        shadow-sm
-      "
+      className="w-full overflow-hidden rounded-[5px] border-2 border-[#aeb9a5] bg-[#aeb9a5] shadow-sm"
     >
-      <div className="grid grid-cols-9">
+      <div className="grid w-full grid-cols-9 gap-px overflow-hidden rounded-[5px] border-2 border-[#aeb9a5] bg-[#aeb9a5] shadow-sm">
         {board.map((row, rowIndex) =>
           row.map((value, colIndex) => {
             const position = {
               row: rowIndex,
               col: colIndex,
-            };
+            }
 
             const isSelected =
-              selectedCell?.row === rowIndex &&
-              selectedCell?.col === colIndex;
+              selectedCell?.row === rowIndex && selectedCell?.col === colIndex
 
             return (
               <Cell
@@ -72,16 +60,13 @@ export function Board({
                 notes={notes[rowIndex][colIndex]}
                 isGiven={puzzle[rowIndex][colIndex] !== 0}
                 isSelected={isSelected}
-                isMistake={isMistake(
-                  rowIndex,
-                  colIndex
-                )}
+                isMistake={isMistake(rowIndex, colIndex)}
                 onClick={onSelectCell}
               />
-            );
-          })
+            )
+          }),
         )}
       </div>
     </div>
-  );
+  )
 }

@@ -1,15 +1,14 @@
+const VERSION = "v3"
 
-const VERSION = "v3";
-
-const STATIC_CACHE = `plane-games-static-${VERSION}`;
-const PAGE_CACHE = `plane-games-pages-${VERSION}`;
-const ROUTE_CACHE = `plane-games-routes-${VERSION}`;
+const STATIC_CACHE = `plane-games-static-${VERSION}`
+const PAGE_CACHE = `plane-games-pages-${VERSION}`
+const ROUTE_CACHE = `plane-games-routes-${VERSION}`
 
 const PRECACHE_URLS = [
   "/manifest.webmanifest",
   "/icons/plane-games.svg",
   "/offline.html",
-];
+]
 
 const GAME_ROUTES = [
   "/",
@@ -19,152 +18,147 @@ const GAME_ROUTES = [
   "/minesweeper",
   "/sudoku",
   "/snake",
-];
+]
 
 // Extract the Next.js JavaScript and CSS assets referenced by
 // a prerendered HTML document.
 function extractStaticAssets(html) {
-  const matches = html.matchAll(
-    /(?:src|href)=["']([^"']+)["']/g
-  );
+  const matches = html.matchAll(/(?:src|href)=["']([^"']+)["']/g)
 
-  const assets = new Set();
+  const assets = new Set()
 
   for (const match of matches) {
     try {
-      const url = new URL(match[1], self.location.origin);
+      const url = new URL(match[1], self.location.origin)
 
       if (
         url.origin === self.location.origin &&
         url.pathname.startsWith("/_next/static/") &&
         /\.(js|css)$/.test(url.pathname)
       ) {
-        assets.add(url.href);
+        assets.add(url.href)
       }
     } catch {
       // Ignore invalid asset URLs.
     }
   }
 
-  return [...assets];
+  return [...assets]
 }
 
 async function precacheRoute(route, routeCache, staticCache) {
-  const request = new Request(
-    new URL(route, self.location.origin),
-    {
-      headers: {
-        Accept: "text/html",
-      },
-      credentials: "same-origin",
-    }
-  );
+  const request = new Request(new URL(route, self.location.origin), {
+    headers: {
+      Accept: "text/html",
+    },
+    credentials: "same-origin",
+  })
 
-  const response = await fetch(request);
+  const response = await fetch(request)
 
   if (
     !response.ok ||
     !response.headers.get("content-type")?.includes("text/html")
   ) {
-    throw new Error(`Could not precache route: ${route}`);
+    throw new Error(`Could not precache route: ${route}`)
   }
 
-  await routeCache.put(request, response.clone());
+  await routeCache.put(request, response.clone())
 
-  const html = await response.text();
-  const assets = extractStaticAssets(html);
+  const html = await response.text()
+  const assets = extractStaticAssets(html)
 
   await Promise.all(
     assets.map(async (assetUrl) => {
-      const assetRequest = new Request(assetUrl);
-      const assetResponse = await fetch(assetRequest);
+      const assetRequest = new Request(assetUrl)
+      const assetResponse = await fetch(assetRequest)
 
       if (!assetResponse.ok) {
-        throw new Error(`Could not precache asset: ${assetUrl}`);
+        throw new Error(`Could not precache asset: ${assetUrl}`)
       }
 
-      await staticCache.put(assetRequest, assetResponse);
-    })
-  );
+      await staticCache.put(assetRequest, assetResponse)
+    }),
+  )
 }
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
-      const staticCache = await caches.open(STATIC_CACHE);
-      const routeCache = await caches.open(ROUTE_CACHE);
+      const staticCache = await caches.open(STATIC_CACHE)
+      const routeCache = await caches.open(ROUTE_CACHE)
 
-      await staticCache.addAll(PRECACHE_URLS);
+      await staticCache.addAll(PRECACHE_URLS)
 
       // Prepare every game route and its referenced JS/CSS.
       await Promise.all(
         GAME_ROUTES.map((route) =>
-          precacheRoute(route, routeCache, staticCache)
-        )
-      );
-    })()
-  );
+          precacheRoute(route, routeCache, staticCache),
+        ),
+      )
+    })(),
+  )
 
-  self.skipWaiting();
-});
+  self.skipWaiting()
+})
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames
-          .filter(
-            (name) =>
-              name.startsWith("plane-games-") &&
-              name !== STATIC_CACHE &&
-              name !== PAGE_CACHE &&
-              name !== ROUTE_CACHE
-          )
-          .map((name) => caches.delete(name))
-      )
-    )
-  );
+    caches
+      .keys()
+      .then((cacheNames) =>
+        Promise.all(
+          cacheNames
+            .filter(
+              (name) =>
+                name.startsWith("plane-games-") &&
+                name !== STATIC_CACHE &&
+                name !== PAGE_CACHE &&
+                name !== ROUTE_CACHE,
+            )
+            .map((name) => caches.delete(name)),
+        ),
+      ),
+  )
 
-  self.clients.claim();
-});
+  self.clients.claim()
+})
 
 async function cacheResponse(cacheName, request, response) {
   if (!response || !response.ok || response.type !== "basic") {
-    return;
+    return
   }
 
   if (response.headers.get("Cache-Control")?.includes("no-store")) {
-    return;
+    return
   }
 
-  const cache = await caches.open(cacheName);
-  await cache.put(request, response.clone());
+  const cache = await caches.open(cacheName)
+  await cache.put(request, response.clone())
 
-  const keys = await cache.keys();
+  const keys = await cache.keys()
 
   if (keys.length > 100) {
     await Promise.all(
-      keys.slice(0, keys.length - 100).map((key) =>
-        cache.delete(key)
-      )
-    );
+      keys.slice(0, keys.length - 100).map((key) => cache.delete(key)),
+    )
   }
 }
 
 async function networkFirst(request) {
-  const pageCache = await caches.open(PAGE_CACHE);
+  const pageCache = await caches.open(PAGE_CACHE)
 
   try {
-    const response = await fetch(request);
+    const response = await fetch(request)
 
-    await cacheResponse(PAGE_CACHE, request, response);
+    await cacheResponse(PAGE_CACHE, request, response)
 
-    return response;
+    return response
   } catch {
     // First try an exact cached response.
     let cachedResponse = await pageCache.match(request, {
       ignoreVary: true,
-    });
+    })
 
     // Next.js RSC requests can have changing query strings
     // and router-state headers. Try the same path without
@@ -173,24 +167,24 @@ async function networkFirst(request) {
       cachedResponse = await pageCache.match(request, {
         ignoreSearch: true,
         ignoreVary: true,
-      });
+      })
     }
 
     if (cachedResponse) {
-      return cachedResponse;
+      return cachedResponse
     }
 
     // Full document navigation: check explicitly precached routes.
     if (request.mode === "navigate") {
-      const routeCache = await caches.open(ROUTE_CACHE);
+      const routeCache = await caches.open(ROUTE_CACHE)
 
       const routeResponse = await routeCache.match(request, {
         ignoreSearch: true,
         ignoreVary: true,
-      });
+      })
 
       if (routeResponse) {
-        return routeResponse;
+        return routeResponse
       }
 
       return (
@@ -201,43 +195,43 @@ async function networkFirst(request) {
             "Content-Type": "text/plain",
           },
         })
-      );
+      )
     }
 
-    throw new Error("Resource unavailable offline");
+    throw new Error("Resource unavailable offline")
   }
 }
 
 async function cacheFirst(request) {
-  const cache = await caches.open(STATIC_CACHE);
-  const cachedResponse = await cache.match(request);
+  const cache = await caches.open(STATIC_CACHE)
+  const cachedResponse = await cache.match(request)
 
   if (cachedResponse) {
-    return cachedResponse;
+    return cachedResponse
   }
 
-  const response = await fetch(request);
+  const response = await fetch(request)
 
-  await cacheResponse(STATIC_CACHE, request, response);
+  await cacheResponse(STATIC_CACHE, request, response)
 
-  return response;
+  return response
 }
 
 self.addEventListener("fetch", (event) => {
-  const request = event.request;
+  const request = event.request
 
   if (request.method !== "GET") {
-    return;
+    return
   }
 
-  const url = new URL(request.url);
+  const url = new URL(request.url)
 
   if (url.origin !== self.location.origin) {
-    return;
+    return
   }
 
   if (url.pathname.startsWith("/api/")) {
-    return;
+    return
   }
 
   if (
@@ -245,9 +239,9 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/icons/") ||
     url.pathname === "/manifest.webmanifest"
   ) {
-    event.respondWith(cacheFirst(request));
-    return;
+    event.respondWith(cacheFirst(request))
+    return
   }
 
-  event.respondWith(networkFirst(request));
-});
+  event.respondWith(networkFirst(request))
+})

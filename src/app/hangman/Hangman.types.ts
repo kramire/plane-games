@@ -1,5 +1,4 @@
-
-export type Difficulty = "easy" | "medium" | "hard";
+export type Difficulty = "easy" | "medium" | "hard"
 
 export type WordCategory =
   | "Animals"
@@ -11,30 +10,27 @@ export type WordCategory =
   | "Technology"
   | "Entertainment"
   | "Everyday Life"
-  | "General Knowledge";
+  | "General Knowledge"
 
 export type HangmanWord = {
-  word: string;
-  category: WordCategory;
-  difficulty: Difficulty;
-  hint: string;
-};
+  word: string
+  category: WordCategory
+  difficulty: Difficulty
+  hint: string
+}
 
-export type GameStatus =
-  | "playing"
-  | "won"
-  | "lost";
+export type GameStatus = "playing" | "won" | "lost"
 
 export type HangmanState = {
-  word: string;
-  category: WordCategory;
-  difficulty: Difficulty;
-  hint: string;
-  guessedLetters: Array<string>;
-  wrongGuesses: number;
-  maxWrongGuesses: number;
-  status: GameStatus;
-  score: number;
-  bestScore: number;
-  usedWords: Array<string>;
-};
+  word: string
+  category: WordCategory
+  difficulty: Difficulty
+  hint: string
+  guessedLetters: Array<string>
+  wrongGuesses: number
+  maxWrongGuesses: number
+  status: GameStatus
+  score: number
+  bestScore: number
+  usedWords: Array<string>
+}

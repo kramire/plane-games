@@ -1,15 +1,10 @@
+import type { GameState, SavedGame, Board } from "./2048.types"
 
-import type {
-  GameState,
-  SavedGame,
-  Board,
-} from "./2048.types";
-
-const STORAGE_KEY = "offline-games:2048";
+const STORAGE_KEY = "offline-games:2048"
 
 function isValidBoard(board: unknown): board is Board {
   if (!Array.isArray(board) || board.length !== 4) {
-    return false;
+    return false
   }
 
   return board.every(
@@ -20,17 +15,17 @@ function isValidBoard(board: unknown): board is Board {
         (value) =>
           Number.isSafeInteger(value) &&
           value >= 0 &&
-          (value === 0 || (value & (value - 1)) === 0)
-      )
-  );
+          (value === 0 || (value & (value - 1)) === 0),
+      ),
+  )
 }
 
 function isValidSave(data: unknown): data is SavedGame {
   if (!data || typeof data !== "object") {
-    return false;
+    return false
   }
 
-  const save = data as Record<string, unknown>;
+  const save = data as Record<string, unknown>
 
   return (
     save.version === 1 &&
@@ -42,11 +37,11 @@ function isValidSave(data: unknown): data is SavedGame {
     typeof save.hasWon === "boolean" &&
     typeof save.keepPlaying === "boolean" &&
     typeof save.isGameOver === "boolean"
-  );
+  )
 }
 
 export function saveGame(state: GameState): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") return
 
   const save: SavedGame = {
     version: 1,
@@ -56,14 +51,10 @@ export function saveGame(state: GameState): void {
     hasWon: state.hasWon,
     keepPlaying: state.keepPlaying,
     isGameOver: state.isGameOver,
-
-  };
+  }
 
   try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(save)
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(save))
   } catch {
     // Storage may be unavailable or full.
     // The game remains playable in memory.
@@ -71,31 +62,31 @@ export function saveGame(state: GameState): void {
 }
 
 export function loadGame(): SavedGame | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined") return null
 
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY)
 
-    if (!raw) return null;
+    if (!raw) return null
 
-    const parsed: unknown = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw)
 
     if (!isValidSave(parsed)) {
-      localStorage.removeItem(STORAGE_KEY);
-      return null;
+      localStorage.removeItem(STORAGE_KEY)
+      return null
     }
 
-    return parsed;
+    return parsed
   } catch {
-    return null;
+    return null
   }
 }
 
 export function clearSavedGame(): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") return
 
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY)
   } catch {
     // Ignore storage errors.
   }

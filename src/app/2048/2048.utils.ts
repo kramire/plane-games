@@ -1,20 +1,17 @@
+import type { Board } from "./2048.types"
 
-import type { Board } from "./2048.types";
-
-export const BOARD_SIZE = 4;
+export const BOARD_SIZE = 4
 
 export function createEmptyBoard(): Board {
-  return Array.from({ length: BOARD_SIZE }, () =>
-    Array(BOARD_SIZE).fill(0)
-  );
+  return Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(0))
 }
 
 export function cloneBoard(board: Board): Board {
-  return board.map((row) => [...row]);
+  return board.map((row) => [...row])
 }
 
 export function getEmptyCells(board: Board) {
-  const cells: { row: number; col: number }[] = [];
+  const cells: { row: number; col: number }[] = []
 
   board.forEach((row, rowIndex) => {
     row.forEach((value, colIndex) => {
@@ -22,50 +19,42 @@ export function getEmptyCells(board: Board) {
         cells.push({
           row: rowIndex,
           col: colIndex,
-        });
+        })
       }
-    });
-  });
+    })
+  })
 
-  return cells;
+  return cells
 }
 
 export function addRandomTile(board: Board): Board {
-  const nextBoard = cloneBoard(board);
-  const emptyCells = getEmptyCells(nextBoard);
+  const nextBoard = cloneBoard(board)
+  const emptyCells = getEmptyCells(nextBoard)
 
   if (emptyCells.length === 0) {
-    return nextBoard;
+    return nextBoard
   }
 
-  const randomIndex = Math.floor(
-    Math.random() * emptyCells.length
-  );
+  const randomIndex = Math.floor(Math.random() * emptyCells.length)
 
-  const { row, col } = emptyCells[randomIndex];
+  const { row, col } = emptyCells[randomIndex]
 
-  nextBoard[row][col] = Math.random() < 0.9 ? 2 : 4;
+  nextBoard[row][col] = Math.random() < 0.9 ? 2 : 4
 
-  return nextBoard;
+  return nextBoard
 }
 
 export function createInitialBoard(): Board {
-  let board = createEmptyBoard();
+  let board = createEmptyBoard()
 
-  board = addRandomTile(board);
-  board = addRandomTile(board);
+  board = addRandomTile(board)
+  board = addRandomTile(board)
 
-  return board;
+  return board
 }
 
-export function boardsAreEqual(
-  first: Board,
-  second: Board
-): boolean {
+export function boardsAreEqual(first: Board, second: Board): boolean {
   return first.every((row, rowIndex) =>
-    row.every(
-      (value, colIndex) =>
-        value === second[rowIndex][colIndex]
-    )
-  );
+    row.every((value, colIndex) => value === second[rowIndex][colIndex]),
+  )
 }

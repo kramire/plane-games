@@ -1,19 +1,18 @@
+"use client"
 
-"use client";
+import { useSudoku } from "./useSudoku"
 
-import { useSudoku } from "./useSudoku";
+import type { SudokuDifficulty } from "./Sudoku.types"
 
-import type { SudokuDifficulty } from "./Sudoku.types";
+import { MAX_HINTS } from "./Sudoku.constants"
 
-import { MAX_HINTS } from "./Sudoku.constants";
+import { GameHeader } from "../components/GameHeader"
+import { GameButton } from "../components/GameButton"
+import { GameOverlay } from "../components/GameOverlay"
 
-import { GameHeader } from "../components/GameHeader";
-import { GameButton } from "../components/GameButton";
-import { GameOverlay } from "../components/GameOverlay";
-
-import { Board } from "./components/Board";
-import { NumberPad } from "./components/NumberPad";
-import { Toolbar } from "./components/Toolbar";
+import { Board } from "./components/Board"
+import { NumberPad } from "./components/NumberPad"
+import { Toolbar } from "./components/Toolbar"
 
 export default function SudokuPage() {
   const {
@@ -26,12 +25,10 @@ export default function SudokuPage() {
     useHint,
     undo,
     newGame,
-  } = useSudoku();
+  } = useSudoku()
 
-  function handleDifficultyChange(
-    event: React.ChangeEvent<HTMLSelectElement>
-  ) {
-    newGame(event.target.value as SudokuDifficulty);
+  function handleDifficultyChange(event: React.ChangeEvent<HTMLSelectElement>) {
+    newGame(event.target.value as SudokuDifficulty)
   }
 
   if (!isReady) {
@@ -47,7 +44,7 @@ export default function SudokuPage() {
           </div>
         </div>
       </main>
-    );
+    )
   }
 
   return (
@@ -59,18 +56,13 @@ export default function SudokuPage() {
         />
 
         {/* Game information */}
-        <div className="flex items-center justify-between gap-3 w-full">
+        <div className="flex w-full items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <select
               value={game.difficulty}
               onChange={handleDifficultyChange}
               aria-label="Puzzle difficulty"
-              className="
-                rounded-lg bg-[#eeefe8] px-3 py-2
-                text-sm font-semibold text-[#64705f]
-                outline-none focus-visible:ring-2
-                focus-visible:ring-[#74896e]
-              "
+              className="rounded-lg bg-[#eeefe8] px-3 py-2 text-sm font-semibold text-[#64705f] outline-none focus-visible:ring-2 focus-visible:ring-[#74896e]"
             >
               <option value="easy">Easy</option>
               <option value="medium">Medium</option>
@@ -100,7 +92,7 @@ export default function SudokuPage() {
         </div>
 
         {/* Game controls */}
-        <div className="mt-5 flex flex-col gap-4 w-full">
+        <div className="mt-5 flex w-full flex-col gap-4">
           <Toolbar
             isPencilMode={game.isPencilMode}
             canUndo={game.canUndo}
@@ -112,10 +104,7 @@ export default function SudokuPage() {
             onUndo={undo}
           />
 
-          <NumberPad
-            board={game.board}
-            onSelectNumber={enterNumber}
-          />
+          <NumberPad board={game.board} onSelectNumber={enterNumber} />
 
           <GameButton
             variant="primary"
@@ -131,5 +120,5 @@ export default function SudokuPage() {
         </p>
       </div>
     </main>
-  );
+  )
 }

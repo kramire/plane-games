@@ -1,27 +1,22 @@
-
-import {
-  GRID_SIZE,
-  EMPTY_CELL,
-  MAX_HINTS,
-} from "./Sudoku.constants";
+import { GRID_SIZE, EMPTY_CELL, MAX_HINTS } from "./Sudoku.constants"
 
 import type {
   SavedSudokuGame,
   SudokuBoard,
   SudokuGameState,
   SudokuNotes,
-} from "./Sudoku.types";
+} from "./Sudoku.types"
 
-import { isBoardValid, isPuzzleSolved } from "./Sudoku.logic";
+import { isBoardValid, isPuzzleSolved } from "./Sudoku.logic"
 
-const STORAGE_KEY = "offline-games:sudoku";
+const STORAGE_KEY = "offline-games:sudoku"
 
 /**
  * Validates a Sudoku board loaded from storage.
  */
 function isValidBoard(board: unknown): board is SudokuBoard {
   if (!Array.isArray(board) || board.length !== GRID_SIZE) {
-    return false;
+    return false
   }
 
   return board.every(
@@ -29,12 +24,9 @@ function isValidBoard(board: unknown): board is SudokuBoard {
       Array.isArray(row) &&
       row.length === GRID_SIZE &&
       row.every(
-        (value) =>
-          Number.isInteger(value) &&
-          value >= EMPTY_CELL &&
-          value <= 9
-      )
-  );
+        (value) => Number.isInteger(value) && value >= EMPTY_CELL && value <= 9,
+      ),
+  )
 }
 
 /**
@@ -42,7 +34,7 @@ function isValidBoard(board: unknown): board is SudokuBoard {
  */
 function isValidNotes(notes: unknown): notes is SudokuNotes {
   if (!Array.isArray(notes) || notes.length !== GRID_SIZE) {
-    return false;
+    return false
   }
 
   return notes.every(
@@ -53,36 +45,31 @@ function isValidNotes(notes: unknown): notes is SudokuNotes {
         (cell) =>
           Array.isArray(cell) &&
           cell.every(
-            (value) =>
-              Number.isInteger(value) &&
-              value >= 1 &&
-              value <= 9
+            (value) => Number.isInteger(value) && value >= 1 && value <= 9,
           ) &&
-          new Set(cell).size === cell.length
-      )
-  );
+          new Set(cell).size === cell.length,
+      ),
+  )
 }
 
 /**
  * Validates the difficulty setting.
  */
 function isValidDifficulty(
-  difficulty: unknown
+  difficulty: unknown,
 ): difficulty is SavedSudokuGame["difficulty"] {
   return (
-    difficulty === "easy" ||
-    difficulty === "medium" ||
-    difficulty === "hard"
-  );
+    difficulty === "easy" || difficulty === "medium" || difficulty === "hard"
+  )
 }
 
 /**
  * Validates mistakes stored in a save.
  */
 function isValidMistakes(
-  mistakes: unknown
+  mistakes: unknown,
 ): mistakes is SavedSudokuGame["mistakes"] {
-  if (!Array.isArray(mistakes)) return false;
+  if (!Array.isArray(mistakes)) return false
 
   return mistakes.every(
     (mistake) =>
@@ -96,8 +83,8 @@ function isValidMistakes(
       mistake.col < GRID_SIZE &&
       Number.isInteger(mistake.value) &&
       mistake.value >= 1 &&
-      mistake.value <= 9
-  );
+      mistake.value <= 9,
+  )
 }
 
 /**
@@ -105,10 +92,10 @@ function isValidMistakes(
  */
 function isValidSave(data: unknown): data is SavedSudokuGame {
   if (!data || typeof data !== "object") {
-    return false;
+    return false
   }
 
-  const save = data as Record<string, unknown>;
+  const save = data as Record<string, unknown>
 
   if (
     save.version !== 1 ||
@@ -123,16 +110,16 @@ function isValidSave(data: unknown): data is SavedSudokuGame {
     (save.hintsUsed as number) > MAX_HINTS ||
     (save.status !== "playing" && save.status !== "completed")
   ) {
-    return false;
+    return false
   }
 
-  const puzzle = save.puzzle as SudokuBoard;
-  const solution = save.solution as SudokuBoard;
-  const board = save.board as SudokuBoard;
-  const notes = save.notes as SudokuNotes;
+  const puzzle = save.puzzle as SudokuBoard
+  const solution = save.solution as SudokuBoard
+  const board = save.board as SudokuBoard
+  const notes = save.notes as SudokuNotes
 
   // The solution must be a complete, valid Sudoku board.
-  if (!isBoardValid(solution)) return false;
+  if (!isBoardValid(solution)) return false
 
   // Original clues must agree with the solution.
   for (let row = 0; row < GRID_SIZE; row++) {
@@ -141,7 +128,7 @@ function isValidSave(data: unknown): data is SavedSudokuGame {
         puzzle[row][col] !== EMPTY_CELL &&
         puzzle[row][col] !== solution[row][col]
       ) {
-        return false;
+        return false
       }
 
       // Original clues must never be modified.
@@ -149,15 +136,12 @@ function isValidSave(data: unknown): data is SavedSudokuGame {
         puzzle[row][col] !== EMPTY_CELL &&
         board[row][col] !== puzzle[row][col]
       ) {
-        return false;
+        return false
       }
 
       // Notes should only exist in empty cells.
-      if (
-        board[row][col] !== EMPTY_CELL &&
-        notes[row][col].length > 0
-      ) {
-        return false;
+      if (board[row][col] !== EMPTY_CELL && notes[row][col].length > 0) {
+        return false
       }
     }
   }
@@ -168,26 +152,23 @@ function isValidSave(data: unknown): data is SavedSudokuGame {
       puzzle[mistake.row][mistake.col] !== EMPTY_CELL ||
       board[mistake.row][mistake.col] !== mistake.value
     ) {
-      return false;
+      return false
     }
   }
 
   // A completed game must actually be solved.
-  if (
-    save.status === "completed" &&
-    !isPuzzleSolved(board, solution)
-  ) {
-    return false;
+  if (save.status === "completed" && !isPuzzleSolved(board, solution)) {
+    return false
   }
 
-  return true;
+  return true
 }
 
 /**
  * Saves the current Sudoku game.
  */
 export function saveSudokuGame(state: SudokuGameState): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") return
 
   const save: SavedSudokuGame = {
     version: 1,
@@ -199,10 +180,10 @@ export function saveSudokuGame(state: SudokuGameState): void {
     mistakes: state.mistakes,
     hintsUsed: state.hintsUsed,
     status: state.status,
-  };
+  }
 
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(save))
   } catch {
     // Storage may be unavailable or full.
     // The game remains playable in memory.
@@ -213,23 +194,23 @@ export function saveSudokuGame(state: SudokuGameState): void {
  * Loads and validates a saved Sudoku game.
  */
 export function loadSudokuGame(): SavedSudokuGame | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined") return null
 
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY)
 
-    if (!raw) return null;
+    if (!raw) return null
 
-    const parsed: unknown = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw)
 
     if (!isValidSave(parsed)) {
-      localStorage.removeItem(STORAGE_KEY);
-      return null;
+      localStorage.removeItem(STORAGE_KEY)
+      return null
     }
 
-    return parsed;
+    return parsed
   } catch {
-    return null;
+    return null
   }
 }
 
@@ -237,10 +218,10 @@ export function loadSudokuGame(): SavedSudokuGame | null {
  * Removes the saved Sudoku game.
  */
 export function clearSavedSudokuGame(): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") return
 
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY)
   } catch {
     // Ignore storage errors.
   }

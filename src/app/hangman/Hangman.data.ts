@@ -1,23 +1,18 @@
+import type { HangmanWord, Difficulty, WordCategory } from "./Hangman.types"
 
-import type {
-  HangmanWord,
-  Difficulty,
-  WordCategory,
-} from "./Hangman.types";
-
-type WordEntry = [string, string];
+type WordEntry = [string, string]
 
 function createCategoryWords(
   category: WordCategory,
   difficulty: Difficulty,
-  entries: Array<WordEntry>
+  entries: Array<WordEntry>,
 ): Array<HangmanWord> {
   return entries.map(([word, hint]) => ({
     word,
     hint,
     category,
     difficulty,
-  }));
+  }))
 }
 
 // ANIMALS — EASY (34)
@@ -56,7 +51,7 @@ const animalsEasy: Array<WordEntry> = [
   ["SWAN", "An elegant white water bird with a long neck"],
   ["PARROT", "A colorful bird that can imitate human speech"],
   ["PENGUIN", "A flightless bird that swims in cold oceans"],
-];
+]
 
 // ANIMALS — MEDIUM (34)
 const animalsMedium: Array<WordEntry> = [
@@ -94,7 +89,7 @@ const animalsMedium: Array<WordEntry> = [
   ["JELLYFISH", "A soft marine animal with trailing tentacles"],
   ["OCTOPUS", "A sea creature with eight arms"],
   ["SEAHORSE", "A small marine fish with a horse-shaped head"],
-];
+]
 
 // ANIMALS — HARD (34)
 const animalsHard: Array<WordEntry> = [
@@ -132,8 +127,7 @@ const animalsHard: Array<WordEntry> = [
   ["SAIGA", "An antelope with an unusually enlarged flexible nose"],
   ["GAVIAL", "A crocodilian with a very long narrow snout"],
   ["CAECILIAN", "A legless amphibian that resembles a worm or snake"],
-];
-
+]
 
 // FOOD — EASY (34)
 const foodEasy: Array<WordEntry> = [
@@ -171,7 +165,7 @@ const foodEasy: Array<WordEntry> = [
   ["SANDWICH", "A meal made with filling between slices of bread"],
   ["COOKIE", "A small sweet baked treat"],
   ["CAKE", "A sweet baked dessert often served at celebrations"],
-];
+]
 
 // FOOD — MEDIUM (34)
 const foodMedium: Array<WordEntry> = [
@@ -208,7 +202,7 @@ const foodMedium: Array<WordEntry> = [
   ["BROWNIE", "A rich chocolate baked dessert"],
   ["MUFFIN", "A small individual baked cake"],
   ["TIRAMISU", "An Italian dessert made with coffee and mascarpone"],
-];
+]
 
 // FOOD — HARD (34)
 const foodHard: Array<WordEntry> = [
@@ -223,7 +217,10 @@ const foodHard: Array<WordEntry> = [
   ["ROQUEFORT", "A French blue cheese made from sheep's milk"],
   ["EMMENTAL", "A Swiss cheese known for its characteristic holes"],
   ["FONDUE", "A dish in which ingredients are dipped into melted cheese"],
-  ["RACLETTE", "A Swiss dish involving melted cheese served with accompaniments"],
+  [
+    "RACLETTE",
+    "A Swiss dish involving melted cheese served with accompaniments",
+  ],
   ["CHARCUTERIE", "A selection of prepared and cured meats"],
   ["BOLOGNESE", "An Italian meat-based sauce traditionally served with pasta"],
   ["BECHAMEL", "A classic white sauce made with milk and a roux"],
@@ -241,13 +238,15 @@ const foodHard: Array<WordEntry> = [
   ["BULGUR", "A grain made from cracked and partially cooked wheat"],
   ["QUINOA", "A seed commonly prepared and eaten like a grain"],
   ["FALAFEL", "Deep-fried balls or patties made from ground legumes"],
-  ["SHAKSHUKA", "A North African and Middle Eastern dish of eggs in tomato sauce"],
+  [
+    "SHAKSHUKA",
+    "A North African and Middle Eastern dish of eggs in tomato sauce",
+  ],
   ["MOUSSAKA", "A baked layered dish popular in Greek cuisine"],
   ["FEIJOADA", "A Brazilian stew traditionally made with beans and meat"],
   ["CEVICHE", "A seafood dish cured in citrus juice"],
   ["PAVLOVA", "A dessert made with a crisp meringue shell and soft center"],
-];
-
+]
 
 // GEOGRAPHY — EASY (34)
 const geographyEasy: Array<WordEntry> = [
@@ -285,7 +284,7 @@ const geographyEasy: Array<WordEntry> = [
   ["LAKE", "A body of water surrounded by land"],
   ["FOREST", "A large area covered with trees"],
   ["COAST", "The land along the edge of a sea or ocean"],
-];
+]
 
 // GEOGRAPHY — MEDIUM (34)
 const geographyMedium: Array<WordEntry> = [
@@ -323,15 +322,21 @@ const geographyMedium: Array<WordEntry> = [
   ["PENINSULA", "A piece of land surrounded by water on three sides"],
   ["PLATEAU", "An elevated area of relatively flat land"],
   ["GLACIER", "A large mass of slowly moving ice"],
-];
+]
 
 // GEOGRAPHY — HARD (34)
 const geographyHard: Array<WordEntry> = [
-  ["KAZAKHSTAN", "A vast Central Asian country and the world's largest landlocked nation"],
+  [
+    "KAZAKHSTAN",
+    "A vast Central Asian country and the world's largest landlocked nation",
+  ],
   ["UZBEKISTAN", "A Central Asian country famous for Silk Road cities"],
   ["KYRGYZSTAN", "A mountainous Central Asian country"],
   ["TAJIKISTAN", "A mountainous country in Central Asia"],
-  ["TURKMENISTAN", "A Central Asian country known for its large desert regions"],
+  [
+    "TURKMENISTAN",
+    "A Central Asian country known for its large desert regions",
+  ],
   ["MADAGASCAR", "A large island off the southeastern coast of Africa"],
   ["MOZAMBIQUE", "An African country with a long Indian Ocean coastline"],
   ["MAURITANIA", "A West African country largely covered by the Sahara"],
@@ -341,28 +346,42 @@ const geographyHard: Array<WordEntry> = [
   ["PARAGUAY", "A landlocked country in central South America"],
   ["GUATEMALA", "A Central American country with many ancient Maya sites"],
   ["NICARAGUA", "A Central American country known for its large lakes"],
-  ["HONDURAS", "A Central American country with Caribbean and Pacific coastlines"],
+  [
+    "HONDURAS",
+    "A Central American country with Caribbean and Pacific coastlines",
+  ],
   ["MONGOLIA", "A landlocked Asian country known for its vast steppe"],
   ["BHUTAN", "A Himalayan kingdom known for measuring national happiness"],
   ["NEPAL", "A Himalayan country containing Mount Everest"],
   ["MYANMAR", "A Southeast Asian country formerly known as Burma"],
   ["CAMBODIA", "A Southeast Asian country home to Angkor Wat"],
   ["LAOS", "A landlocked country in Southeast Asia"],
-  ["SLOVENIA", "A Central European country bordering the Alps and the Adriatic"],
+  [
+    "SLOVENIA",
+    "A Central European country bordering the Alps and the Adriatic",
+  ],
   ["SLOVAKIA", "A Central European country with Bratislava as its capital"],
   ["ESTONIA", "A Baltic country known for its digital society"],
   ["LATVIA", "A Baltic country between Estonia and Lithuania"],
   ["LITHUANIA", "The southernmost of the three Baltic states"],
   ["GREENLAND", "The world's largest island, mostly covered by ice"],
-  ["PATAGONIA", "A sparsely populated region at the southern end of South America"],
+  [
+    "PATAGONIA",
+    "A sparsely populated region at the southern end of South America",
+  ],
   ["MESOPOTAMIA", "An ancient region between the Tigris and Euphrates rivers"],
   ["CAPPADOCIA", "A region in Turkey famous for unusual rock formations"],
-  ["TRANSYLVANIA", "A historic region in Romania associated with Dracula legends"],
+  [
+    "TRANSYLVANIA",
+    "A historic region in Romania associated with Dracula legends",
+  ],
   ["POLYNESIA", "A vast region of Pacific islands"],
   ["MICRONESIA", "A region of small islands in the western Pacific"],
-  ["MELANESIA", "A region of southwestern Pacific islands including Fiji and Vanuatu"],
-];
-
+  [
+    "MELANESIA",
+    "A region of southwestern Pacific islands including Fiji and Vanuatu",
+  ],
+]
 
 // NATURE — EASY (34)
 const natureEasy: Array<WordEntry> = [
@@ -400,15 +419,21 @@ const natureEasy: Array<WordEntry> = [
   ["THUNDER", "The loud sound produced by lightning"],
   ["LIGHTNING", "A sudden electrical discharge during a storm"],
   ["RAINBOW", "A colorful arc that can appear after rain"],
-];
+]
 
 // NATURE — MEDIUM (34)
 const natureMedium: Array<WordEntry> = [
   ["VOLCANO", "An opening in Earth's crust through which lava can escape"],
-  ["EARTHQUAKE", "A sudden shaking of the ground caused by movements underground"],
+  [
+    "EARTHQUAKE",
+    "A sudden shaking of the ground caused by movements underground",
+  ],
   ["WATERFALL", "A place where flowing water drops over a steep edge"],
   ["RAINFOREST", "A dense forest that receives large amounts of rainfall"],
-  ["WETLAND", "An area of land that is permanently or seasonally saturated with water"],
+  [
+    "WETLAND",
+    "An area of land that is permanently or seasonally saturated with water",
+  ],
   ["MEADOW", "An open field covered with grasses and wildflowers"],
   ["PRAIRIE", "A large area of mostly treeless grassland"],
   ["SAVANNA", "A tropical grassland with scattered trees"],
@@ -434,27 +459,48 @@ const natureMedium: Array<WordEntry> = [
   ["DEW", "Tiny drops of water that form on cool surfaces overnight"],
   ["GLACIER", "A huge mass of ice that moves slowly across land"],
   ["ESTUARY", "A coastal area where river water mixes with seawater"],
-  ["DELTA", "Land formed by sediment deposited where a river meets another body of water"],
+  [
+    "DELTA",
+    "Land formed by sediment deposited where a river meets another body of water",
+  ],
   ["WILDFIRE", "An uncontrolled fire that spreads through natural vegetation"],
-  ["ECOSYSTEM", "A community of living things interacting with their environment"],
-  ["BIOME", "A large ecological region with a particular climate and vegetation"],
-];
+  [
+    "ECOSYSTEM",
+    "A community of living things interacting with their environment",
+  ],
+  [
+    "BIOME",
+    "A large ecological region with a particular climate and vegetation",
+  ],
+]
 
 // NATURE — HARD (34)
 const natureHard: Array<WordEntry> = [
-  ["PHOTOSYNTHESIS", "The process plants use to convert light into chemical energy"],
+  [
+    "PHOTOSYNTHESIS",
+    "The process plants use to convert light into chemical energy",
+  ],
   ["BIODIVERSITY", "The variety of living organisms in an environment"],
   ["DEFORESTATION", "The large-scale removal of forests"],
-  ["DESERTIFICATION", "The process by which fertile land becomes increasingly dry"],
+  [
+    "DESERTIFICATION",
+    "The process by which fertile land becomes increasingly dry",
+  ],
   ["EUTROPHICATION", "The excessive enrichment of water with nutrients"],
   ["SUCCESSION", "The gradual change in an ecological community over time"],
-  ["POLLINATION", "The transfer of pollen that allows many plants to reproduce"],
+  [
+    "POLLINATION",
+    "The transfer of pollen that allows many plants to reproduce",
+  ],
   ["GERMINATION", "The process by which a seed begins to grow"],
   ["TRANSPIRATION", "The release of water vapor from plant leaves"],
   ["EVAPORATION", "The process by which liquid water becomes vapor"],
   ["CONDENSATION", "The process by which water vapor becomes liquid"],
   ["PRECIPITATION", "Water falling from the atmosphere as rain, snow or hail"],
-  ["PERMAFROST", "Ground that remains frozen for at least two consecutive years"],
+  [
+    "PERMAFROST",
+    "Ground that remains frozen for at least two consecutive years",
+  ],
   ["CRYOSPHERE", "All regions of Earth where water exists in frozen form"],
   ["HYDROSPHERE", "All water found on Earth, including oceans and groundwater"],
   ["ATMOSPHERE", "The layer of gases surrounding Earth"],
@@ -462,22 +508,36 @@ const natureHard: Array<WordEntry> = [
   ["STRATOSPHERE", "The atmospheric layer above the troposphere"],
   ["TROPOSPHERE", "The lowest layer of Earth's atmosphere"],
   ["MESOSPHERE", "The atmospheric layer above the stratosphere"],
-  ["THERMOSPHERE", "A high atmospheric layer that absorbs intense solar radiation"],
+  [
+    "THERMOSPHERE",
+    "A high atmospheric layer that absorbs intense solar radiation",
+  ],
   ["BIOLUMINESCENCE", "The production of light by living organisms"],
-  ["MYCORRHIZA", "A mutually beneficial association between fungi and plant roots"],
-  ["LICHEN", "An organism formed by a partnership between fungi and algae or bacteria"],
+  [
+    "MYCORRHIZA",
+    "A mutually beneficial association between fungi and plant roots",
+  ],
+  [
+    "LICHEN",
+    "An organism formed by a partnership between fungi and algae or bacteria",
+  ],
   ["RHIZOME", "A horizontal underground plant stem"],
   ["STOMATA", "Tiny openings in plant leaves that regulate gas exchange"],
   ["Xylem", "Plant tissue that transports water and dissolved minerals"],
   ["PHLOEM", "Plant tissue that transports sugars and other nutrients"],
-  ["ALLELOPATHY", "A biological interaction in which organisms release chemicals that affect others"],
+  [
+    "ALLELOPATHY",
+    "A biological interaction in which organisms release chemicals that affect others",
+  ],
   ["PHENOLOGY", "The study of seasonal timing in natural events"],
-  ["OROGRAPHIC", "Relating to the influence of mountains on weather and rainfall"],
+  [
+    "OROGRAPHIC",
+    "Relating to the influence of mountains on weather and rainfall",
+  ],
   ["KARST", "A landscape shaped by the dissolution of soluble rock"],
   ["FJORD", "A long, narrow sea inlet surrounded by steep cliffs"],
   ["MORAINE", "A deposit of rock and soil carried by a glacier"],
-];
-
+]
 
 // SCIENCE — EASY (34)
 const scienceEasy: Array<WordEntry> = [
@@ -511,11 +571,14 @@ const scienceEasy: Array<WordEntry> = [
   ["MAGNET", "An object that produces a magnetic field"],
   ["ROCKET", "A vehicle propelled by expelling high-speed gas"],
   ["ROBOT", "A programmable machine that can perform tasks"],
-  ["VIRUS", "A microscopic infectious agent that reproduces inside living cells"],
+  [
+    "VIRUS",
+    "A microscopic infectious agent that reproduces inside living cells",
+  ],
   ["BACTERIA", "Single-celled microorganisms found in many environments"],
   ["FOSSIL", "The preserved remains or traces of ancient life"],
   ["CLIMATE", "The typical weather conditions of a region over time"],
-];
+]
 
 // SCIENCE — MEDIUM (34)
 const scienceMedium: Array<WordEntry> = [
@@ -528,7 +591,10 @@ const scienceMedium: Array<WordEntry> = [
   ["GEOLOGY", "The scientific study of Earth and its structure"],
   ["ASTRONOMY", "The scientific study of celestial objects and space"],
   ["ECOLOGY", "The study of how organisms interact with their environment"],
-  ["EVOLUTION", "The change in inherited characteristics of populations over generations"],
+  [
+    "EVOLUTION",
+    "The change in inherited characteristics of populations over generations",
+  ],
   ["GENETICS", "The study of genes and heredity"],
   ["MOLECULE", "Two or more atoms chemically bonded together"],
   ["ELEMENT", "A pure substance made of one type of atom"],
@@ -540,7 +606,10 @@ const scienceMedium: Array<WordEntry> = [
   ["MUSCLE", "Body tissue that contracts to produce movement"],
   ["SKELETON", "The framework of bones supporting the body"],
   ["DIAMETER", "A straight line passing through a circle's center"],
-  ["RADIATION", "Energy that travels through space or matter as waves or particles"],
+  [
+    "RADIATION",
+    "Energy that travels through space or matter as waves or particles",
+  ],
   ["FREQUENCY", "The number of repeated events occurring per unit of time"],
   ["VELOCITY", "Speed measured together with a direction"],
   ["ACCELERATION", "The rate at which velocity changes over time"],
@@ -553,46 +622,93 @@ const scienceMedium: Array<WordEntry> = [
   ["GALAXY", "A huge system of stars, gas and dark matter"],
   ["COMET", "An icy celestial body that may develop a glowing tail"],
   ["NEBULA", "A vast cloud of gas and dust in space"],
-];
+]
 
 // SCIENCE — HARD (34)
 const scienceHard: Array<WordEntry> = [
   ["THERMODYNAMICS", "The study of heat, energy and work"],
   ["QUANTUM", "A discrete quantity of energy in physics"],
   ["RELATIVITY", "Einstein's theory describing space, time and gravity"],
-  ["ELECTROMAGNETISM", "The branch of physics describing electric and magnetic fields"],
-  ["ENTROPY", "A measure of energy dispersal or the number of possible microscopic states"],
+  [
+    "ELECTROMAGNETISM",
+    "The branch of physics describing electric and magnetic fields",
+  ],
+  [
+    "ENTROPY",
+    "A measure of energy dispersal or the number of possible microscopic states",
+  ],
   ["ISOTOPE", "A form of an element with a different number of neutrons"],
-  ["CATALYST", "A substance that increases reaction speed without being consumed"],
+  [
+    "CATALYST",
+    "A substance that increases reaction speed without being consumed",
+  ],
   ["POLYMER", "A large molecule made of repeating smaller units"],
-  ["ELECTROLYSIS", "A process that uses electricity to drive a chemical reaction"],
-  ["SPECTROSCOPY", "The study of how matter interacts with electromagnetic radiation"],
+  [
+    "ELECTROLYSIS",
+    "A process that uses electricity to drive a chemical reaction",
+  ],
+  [
+    "SPECTROSCOPY",
+    "The study of how matter interacts with electromagnetic radiation",
+  ],
   ["CHROMOSOME", "A structure containing DNA and associated proteins"],
-  ["MITOCHONDRIA", "Cell structures that produce much of a cell's usable energy"],
+  [
+    "MITOCHONDRIA",
+    "Cell structures that produce much of a cell's usable energy",
+  ],
   ["RIBOSOME", "A cellular structure responsible for producing proteins"],
   ["CYTOPLASM", "The material inside a cell surrounding its organelles"],
-  ["HOMEOSTASIS", "The regulation of stable internal conditions in an organism"],
+  [
+    "HOMEOSTASIS",
+    "The regulation of stable internal conditions in an organism",
+  ],
   ["OSMOSIS", "The movement of water through a selectively permeable membrane"],
   ["DIFFUSION", "The movement of particles from higher to lower concentration"],
   ["MUTATION", "A change in the DNA sequence of an organism"],
   ["RECOMBINATION", "The exchange of genetic material between DNA molecules"],
-  ["EPIGENETICS", "The study of changes in gene activity without altering DNA sequence"],
+  [
+    "EPIGENETICS",
+    "The study of changes in gene activity without altering DNA sequence",
+  ],
   ["PALEONTOLOGY", "The scientific study of ancient life through fossils"],
   ["SEISMOLOGY", "The scientific study of earthquakes and seismic waves"],
   ["METEOROLOGY", "The scientific study of the atmosphere and weather"],
   ["OCEANOGRAPHY", "The scientific study of the oceans"],
-  ["CRYSTALLOGRAPHY", "The study of the arrangement of atoms in crystalline solids"],
-  ["ASTROPHYSICS", "The application of physics to astronomical objects and phenomena"],
-  ["COSMOLOGY", "The scientific study of the origin and evolution of the universe"],
+  [
+    "CRYSTALLOGRAPHY",
+    "The study of the arrangement of atoms in crystalline solids",
+  ],
+  [
+    "ASTROPHYSICS",
+    "The application of physics to astronomical objects and phenomena",
+  ],
+  [
+    "COSMOLOGY",
+    "The scientific study of the origin and evolution of the universe",
+  ],
   ["NUCLEOSYNTHESIS", "The formation of new atomic nuclei"],
-  ["SUPERCONDUCTOR", "A material that conducts electricity without resistance under certain conditions"],
-  ["FERROMAGNETISM", "A form of magnetism involving strong alignment of magnetic moments"],
-  ["PHOTOSYSTEM", "A protein complex involved in capturing light during photosynthesis"],
+  [
+    "SUPERCONDUCTOR",
+    "A material that conducts electricity without resistance under certain conditions",
+  ],
+  [
+    "FERROMAGNETISM",
+    "A form of magnetism involving strong alignment of magnetic moments",
+  ],
+  [
+    "PHOTOSYSTEM",
+    "A protein complex involved in capturing light during photosynthesis",
+  ],
   ["GLYCOLYSIS", "A metabolic pathway that breaks down glucose"],
-  ["NEUROTRANSMITTER", "A chemical messenger that transmits signals between nerve cells"],
-  ["BIOINFORMATICS", "The use of computational methods to analyze biological data"],
-];
-
+  [
+    "NEUROTRANSMITTER",
+    "A chemical messenger that transmits signals between nerve cells",
+  ],
+  [
+    "BIOINFORMATICS",
+    "The use of computational methods to analyze biological data",
+  ],
+]
 
 // SPORTS — EASY (34)
 const sportsEasy: Array<WordEntry> = [
@@ -630,21 +746,30 @@ const sportsEasy: Array<WordEntry> = [
   ["WRESTLING", "A combat sport involving grappling and holds"],
   ["GYMNASTICS", "A sport involving balance, strength and acrobatics"],
   ["DARTS", "A game involving throwing small pointed objects at a target"],
-];
+]
 
 // SPORTS — MEDIUM (34)
 const sportsMedium: Array<WordEntry> = [
   ["BADMINTON", "A racket sport played using a feathered projectile"],
-  ["TRIATHLON", "An endurance competition combining swimming, cycling and running"],
+  [
+    "TRIATHLON",
+    "An endurance competition combining swimming, cycling and running",
+  ],
   ["PENTATHLON", "An athletic competition consisting of five different events"],
-  ["BIATHLON", "A winter sport combining cross-country skiing and rifle marksmanship"],
+  [
+    "BIATHLON",
+    "A winter sport combining cross-country skiing and rifle marksmanship",
+  ],
   ["DECATHLON", "An athletics competition consisting of ten events"],
   ["HEPTATHLON", "A track and field competition consisting of seven events"],
   ["FREESTYLE", "A swimming discipline allowing a choice of stroke"],
   ["BACKSTROKE", "A swimming stroke performed while lying on the back"],
   ["BREASTSTROKE", "A swimming style using simultaneous arm and leg movements"],
   ["BUTTERFLY", "A swimming stroke involving simultaneous arm movements"],
-  ["POLEVAULT", "An athletics event involving jumping over a bar using a flexible pole"],
+  [
+    "POLEVAULT",
+    "An athletics event involving jumping over a bar using a flexible pole",
+  ],
   ["HURDLES", "A running event in which athletes jump over barriers"],
   ["SHOTPUT", "An athletics event involving throwing a heavy metal ball"],
   ["DISCUS", "An athletics event involving throwing a flat circular object"],
@@ -657,9 +782,15 @@ const sportsMedium: Array<WordEntry> = [
   ["SKELETON", "A winter sliding sport performed headfirst on a sled"],
   ["CURLING", "A winter sport involving sliding stones across ice"],
   ["BIATHLON", "A winter competition combining skiing and target shooting"],
-  ["KAYAKING", "A water sport using a small narrow boat and double-bladed paddle"],
+  [
+    "KAYAKING",
+    "A water sport using a small narrow boat and double-bladed paddle",
+  ],
   ["CANOEING", "A water sport involving paddling an open boat"],
-  ["RAFTING", "A water activity involving navigating rivers in an inflatable boat"],
+  [
+    "RAFTING",
+    "A water activity involving navigating rivers in an inflatable boat",
+  ],
   ["EQUESTRIAN", "Relating to horse riding and competition"],
   ["POLO", "A team sport played on horseback using long mallets"],
   ["SQUASH", "A racket sport played in an enclosed court"],
@@ -667,47 +798,100 @@ const sportsMedium: Array<WordEntry> = [
   ["BILLIARDS", "A family of cue sports played on a cloth-covered table"],
   ["PARKOUR", "A discipline involving moving efficiently over obstacles"],
   ["TAEKWONDO", "A Korean martial art famous for its high kicks"],
-  ["CAPOEIRA", "A Brazilian martial art combining movement, music and acrobatics"],
-];
+  [
+    "CAPOEIRA",
+    "A Brazilian martial art combining movement, music and acrobatics",
+  ],
+]
 
 // SPORTS — HARD (34)
 const sportsHard: Array<WordEntry> = [
-  ["PICKLEBALL", "A racket sport combining elements of tennis, badminton and table tennis"],
+  [
+    "PICKLEBALL",
+    "A racket sport combining elements of tennis, badminton and table tennis",
+  ],
   ["SPEEDSKATING", "A winter racing sport performed on ice skates"],
-  ["FIGURESKATING", "An ice sport combining jumps, spins and choreographed routines"],
-  ["SYNCHRONIZED", "Describing coordinated movement performed together in a sport"],
-  ["MOUNTAINEERING", "The activity of climbing mountains, often in challenging conditions"],
-  ["ORIENTEERING", "A navigation sport involving finding checkpoints using a map and compass"],
-  ["CYCLOCROSS", "A bicycle racing discipline involving varied terrain and obstacles"],
+  [
+    "FIGURESKATING",
+    "An ice sport combining jumps, spins and choreographed routines",
+  ],
+  [
+    "SYNCHRONIZED",
+    "Describing coordinated movement performed together in a sport",
+  ],
+  [
+    "MOUNTAINEERING",
+    "The activity of climbing mountains, often in challenging conditions",
+  ],
+  [
+    "ORIENTEERING",
+    "A navigation sport involving finding checkpoints using a map and compass",
+  ],
+  [
+    "CYCLOCROSS",
+    "A bicycle racing discipline involving varied terrain and obstacles",
+  ],
   ["MOUNTAINBIKING", "Cycling over rough and uneven off-road terrain"],
-  ["PARAGLIDING", "A recreational and competitive activity using a lightweight fabric wing"],
+  [
+    "PARAGLIDING",
+    "A recreational and competitive activity using a lightweight fabric wing",
+  ],
   ["SKYDIVING", "An aerial sport involving jumping from an aircraft"],
   ["WINDSURFING", "A water sport combining surfing and sailing"],
-  ["KITESURFING", "A water sport in which a kite pulls a rider across the water"],
+  [
+    "KITESURFING",
+    "A water sport in which a kite pulls a rider across the water",
+  ],
   ["WAKEBOARDING", "A water sport in which a rider is towed behind a boat"],
-  ["KITESKIING", "A winter activity involving skiing while being pulled by a kite"],
-  ["SKELETON", "An Olympic sliding sport in which athletes race headfirst on a sled"],
-  ["PENTATHLON", "A multi-discipline competition involving five separate events"],
+  [
+    "KITESKIING",
+    "A winter activity involving skiing while being pulled by a kite",
+  ],
+  [
+    "SKELETON",
+    "An Olympic sliding sport in which athletes race headfirst on a sled",
+  ],
+  [
+    "PENTATHLON",
+    "A multi-discipline competition involving five separate events",
+  ],
   ["DECATHLON", "A ten-event combined athletics competition"],
   ["HEPTATHLON", "A seven-event combined athletics competition"],
-  ["RACEWALKING", "An athletics discipline involving a specialized walking technique"],
+  [
+    "RACEWALKING",
+    "An athletics discipline involving a specialized walking technique",
+  ],
   ["STEPPING", "A form of group movement using rhythmic footwork"],
-  ["TRAMPOLINE", "A gymnastics discipline involving acrobatic bouncing routines"],
-  ["TRAMPOLINING", "The competitive sport of performing acrobatics on a trampoline"],
-  ["BOULDERING", "A form of rock climbing performed on shorter routes without ropes"],
-  ["CANYONING", "An outdoor activity involving descending narrow river canyons"],
+  [
+    "TRAMPOLINE",
+    "A gymnastics discipline involving acrobatic bouncing routines",
+  ],
+  [
+    "TRAMPOLINING",
+    "The competitive sport of performing acrobatics on a trampoline",
+  ],
+  [
+    "BOULDERING",
+    "A form of rock climbing performed on shorter routes without ropes",
+  ],
+  [
+    "CANYONING",
+    "An outdoor activity involving descending narrow river canyons",
+  ],
   ["FREEDIVING", "Underwater diving performed without breathing equipment"],
   ["APNEA", "A discipline involving voluntarily holding one's breath"],
   ["KABADDI", "A contact team sport originating in South Asia"],
-  ["SEPAKTAKRAW", "A Southeast Asian sport resembling volleyball played with the feet"],
+  [
+    "SEPAKTAKRAW",
+    "A Southeast Asian sport resembling volleyball played with the feet",
+  ],
   ["SHUTTLECOCK", "The projectile used in badminton"],
   ["PENTATHLETE", "An athlete who competes in a five-event competition"],
   ["GYMNAST", "An athlete who performs strength and flexibility routines"],
   ["DECATHLETE", "An athlete competing in ten track and field events"],
   ["EPEE", "A type of sword used in fencing competitions"],
   ["SABRE", "A fencing weapon used in a competitive discipline"],
-];
-
+]
 
 // TECHNOLOGY — EASY (34)
 const technologyEasy: Array<WordEntry> = [
@@ -745,7 +929,7 @@ const technologyEasy: Array<WordEntry> = [
   ["DRONE", "An unmanned aircraft controlled remotely or autonomously"],
   ["CHIP", "A small electronic circuit used in computing devices"],
   ["SOFTWARE", "Programs and instructions that run on a computer"],
-];
+]
 
 // TECHNOLOGY — MEDIUM (34)
 const technologyMedium: Array<WordEntry> = [
@@ -754,7 +938,10 @@ const technologyMedium: Array<WordEntry> = [
   ["INTERFACE", "The point where a user interacts with a system"],
   ["HARDWARE", "The physical components of a computer"],
   ["FIRMWARE", "Software embedded into an electronic device"],
-  ["PROCESSOR", "The component responsible for executing computer instructions"],
+  [
+    "PROCESSOR",
+    "The component responsible for executing computer instructions",
+  ],
   ["MEMORY", "Computer components used to store information"],
   ["GRAPHICS", "Visual images created or displayed by a computer"],
   ["NETWORK", "A group of connected computers or devices"],
@@ -767,7 +954,10 @@ const technologyMedium: Array<WordEntry> = [
   ["STREAMING", "Delivering digital media continuously over a network"],
   ["VIRTUAL", "Existing in a simulated or digital environment"],
   ["SIMULATION", "A model that imitates the behavior of a real system"],
-  ["AUTOMATION", "Using technology to perform tasks with reduced human involvement"],
+  [
+    "AUTOMATION",
+    "Using technology to perform tasks with reduced human involvement",
+  ],
   ["SENSOR", "A device that detects changes in its environment"],
   ["CIRCUIT", "A connected path through which electrical current can flow"],
   ["VOLTAGE", "The electrical potential difference between two points"],
@@ -775,7 +965,10 @@ const technologyMedium: Array<WordEntry> = [
   ["WIRELESS", "Communication that does not require physical cables"],
   ["SATELLITE", "An object in orbit used for communication or observation"],
   ["NAVIGATION", "The process of determining a route or position"],
-  ["FIBEROPTIC", "Technology that transmits information using light through thin fibers"],
+  [
+    "FIBEROPTIC",
+    "Technology that transmits information using light through thin fibers",
+  ],
   ["TOUCHSCREEN", "A display that responds to touch input"],
   ["OPERATING", "Relating to the software that manages a computer's resources"],
   ["COMPILER", "A program that translates source code into another form"],
@@ -783,46 +976,105 @@ const technologyMedium: Array<WordEntry> = [
   ["FUNCTION", "A reusable block of code that performs a particular task"],
   ["FRAMEWORK", "A reusable structure that helps developers build software"],
   ["PROTOCOL", "A set of rules governing communication between systems"],
-];
+]
 
 // TECHNOLOGY — HARD (34)
 const technologyHard: Array<WordEntry> = [
-  ["CYBERSECURITY", "The practice of protecting computer systems and networks from digital threats"],
+  [
+    "CYBERSECURITY",
+    "The practice of protecting computer systems and networks from digital threats",
+  ],
   ["CRYPTOGRAPHY", "The mathematical study of secure communication"],
   ["BLOCKCHAIN", "A distributed digital ledger made up of linked records"],
-  ["ARTIFICIAL", "Describing something produced by human design rather than nature"],
+  [
+    "ARTIFICIAL",
+    "Describing something produced by human design rather than nature",
+  ],
   ["INTELLIGENCE", "The ability to learn, reason and solve problems"],
-  ["NEURALNETWORK", "A computing model inspired by interconnected biological neurons"],
-  ["MACHINELEARNING", "A field of computing in which systems learn patterns from data"],
-  ["DEEPLEARNING", "A machine learning approach using multiple layers of neural networks"],
+  [
+    "NEURALNETWORK",
+    "A computing model inspired by interconnected biological neurons",
+  ],
+  [
+    "MACHINELEARNING",
+    "A field of computing in which systems learn patterns from data",
+  ],
+  [
+    "DEEPLEARNING",
+    "A machine learning approach using multiple layers of neural networks",
+  ],
   ["QUANTUMCOMPUTING", "Computing based on quantum mechanical principles"],
   ["NANOTECHNOLOGY", "The manipulation of matter at extremely small scales"],
-  ["BIOMETRICS", "The measurement of biological characteristics for identification"],
-  ["AUTONOMOUS", "Capable of operating independently with limited human intervention"],
-  ["MICROPROCESSOR", "A programmable integrated circuit that performs computing operations"],
-  ["SEMICONDUCTOR", "A material whose electrical conductivity can be controlled"],
-  ["TRANSISTOR", "An electronic component used to amplify or switch electrical signals"],
-  ["PHOTOVOLTAIC", "Relating to the conversion of light into electrical energy"],
+  [
+    "BIOMETRICS",
+    "The measurement of biological characteristics for identification",
+  ],
+  [
+    "AUTONOMOUS",
+    "Capable of operating independently with limited human intervention",
+  ],
+  [
+    "MICROPROCESSOR",
+    "A programmable integrated circuit that performs computing operations",
+  ],
+  [
+    "SEMICONDUCTOR",
+    "A material whose electrical conductivity can be controlled",
+  ],
+  [
+    "TRANSISTOR",
+    "An electronic component used to amplify or switch electrical signals",
+  ],
+  [
+    "PHOTOVOLTAIC",
+    "Relating to the conversion of light into electrical energy",
+  ],
   ["TELEMETRY", "The remote collection and transmission of measurement data"],
   ["LATENCY", "The delay between an action and its resulting response"],
-  ["BANDWIDTH", "The capacity of a communication channel to transfer information"],
+  [
+    "BANDWIDTH",
+    "The capacity of a communication channel to transfer information",
+  ],
   ["THROUGHPUT", "The amount of data processed or transferred in a given time"],
   ["VIRTUALIZATION", "Creating virtual versions of computing resources"],
-  ["CONTAINERIZATION", "Packaging software and its dependencies into isolated environments"],
-  ["MICROSERVICES", "An architectural approach using small independent software services"],
-  ["DISTRIBUTED", "Describing a system whose components operate across multiple computers"],
+  [
+    "CONTAINERIZATION",
+    "Packaging software and its dependencies into isolated environments",
+  ],
+  [
+    "MICROSERVICES",
+    "An architectural approach using small independent software services",
+  ],
+  [
+    "DISTRIBUTED",
+    "Describing a system whose components operate across multiple computers",
+  ],
   ["REPOSITORY", "A storage location for source code and project history"],
   ["RECURSION", "A programming technique in which a function calls itself"],
-  ["POLYMORPHISM", "A programming concept allowing different types to share an interface"],
-  ["ASYNCHRONOUS", "Describing operations that can proceed independently without waiting"],
-  ["SERIALIZATION", "The conversion of data into a format suitable for storage or transmission"],
+  [
+    "POLYMORPHISM",
+    "A programming concept allowing different types to share an interface",
+  ],
+  [
+    "ASYNCHRONOUS",
+    "Describing operations that can proceed independently without waiting",
+  ],
+  [
+    "SERIALIZATION",
+    "The conversion of data into a format suitable for storage or transmission",
+  ],
   ["INTEROPERABILITY", "The ability of different systems to work together"],
-  ["OPTOELECTRONICS", "The field combining optical and electronic technologies"],
+  [
+    "OPTOELECTRONICS",
+    "The field combining optical and electronic technologies",
+  ],
   ["CRYOGENICS", "The study and application of extremely low temperatures"],
   ["HAPTICS", "Technology that creates tactile feedback through touch"],
-  ["PHOTONICS", "The science and technology of generating and manipulating light"],
-];
-
+  [
+    "PHOTONICS",
+    "The science and technology of generating and manipulating light",
+  ],
+]
 
 // ENTERTAINMENT — EASY (34)
 const entertainmentEasy: Array<WordEntry> = [
@@ -860,25 +1112,40 @@ const entertainmentEasy: Array<WordEntry> = [
   ["GAME", "An activity played for entertainment or competition"],
   ["ARCADE", "A venue containing coin-operated entertainment machines"],
   ["PUZZLE", "A game or problem that requires thought to solve"],
-];
+]
 
 // ENTERTAINMENT — MEDIUM (34)
 const entertainmentMedium: Array<WordEntry> = [
   ["KARAOKE", "Singing along to recorded music without the original vocals"],
   ["CINEMATOGRAPHY", "The art and technique of capturing moving images"],
   ["SCREENPLAY", "The written script used to produce a film"],
-  ["DIRECTOR", "The person responsible for guiding a film or theatrical production"],
-  ["PRODUCER", "A person responsible for organizing and financing a production"],
+  [
+    "DIRECTOR",
+    "The person responsible for guiding a film or theatrical production",
+  ],
+  [
+    "PRODUCER",
+    "A person responsible for organizing and financing a production",
+  ],
   ["SOUNDTRACK", "The music and audio associated with a film or game"],
   ["DOCUMENTARY", "A nonfiction film or program exploring real events"],
   ["THRILLER", "A genre designed to create suspense and excitement"],
   ["FANTASY", "A genre featuring imaginary worlds and supernatural elements"],
-  ["SCIENCEFICTION", "A genre exploring imagined scientific or technological futures"],
+  [
+    "SCIENCEFICTION",
+    "A genre exploring imagined scientific or technological futures",
+  ],
   ["MUSICAL", "A theatrical production combining acting, singing and dancing"],
-  ["BALLET", "A classical dance form involving precise movements and technique"],
+  [
+    "BALLET",
+    "A classical dance form involving precise movements and technique",
+  ],
   ["OPERA", "A theatrical performance in which stories are primarily sung"],
   ["ORCHESTRA", "A large ensemble of musicians playing various instruments"],
-  ["SYMPHONY", "An extended musical composition typically written for an orchestra"],
+  [
+    "SYMPHONY",
+    "An extended musical composition typically written for an orchestra",
+  ],
   ["SAXOPHONE", "A wind instrument commonly associated with jazz music"],
   ["TRUMPET", "A brass instrument with a bright, powerful sound"],
   ["CELLO", "A large string instrument played while seated"],
@@ -890,7 +1157,10 @@ const entertainmentMedium: Array<WordEntry> = [
   ["REHEARSAL", "A practice session before a public performance"],
   ["COSTUME", "Clothing worn by a performer to represent a character"],
   ["MAKEUP", "Cosmetic products used to change a performer's appearance"],
-  ["SUBTITLES", "Written translations or dialogue displayed at the bottom of a screen"],
+  [
+    "SUBTITLES",
+    "Written translations or dialogue displayed at the bottom of a screen",
+  ],
   ["BLOCKBUSTER", "A film that achieves major commercial success"],
   ["SEQUEL", "A story that continues the events of an earlier work"],
   ["PREQUEL", "A story set before the events of an existing work"],
@@ -898,13 +1168,19 @@ const entertainmentMedium: Array<WordEntry> = [
   ["MULTIPLAYER", "A game mode allowing several people to play together"],
   ["STRATEGY", "A game genre emphasizing planning and decision-making"],
   ["ROLEPLAYING", "A game genre in which players take on fictional characters"],
-];
+]
 
 // ENTERTAINMENT — HARD (34)
 const entertainmentHard: Array<WordEntry> = [
   ["IMPROVISATION", "Performing without a fully prepared script or plan"],
-  ["PANTOMIME", "A theatrical performance that traditionally relies heavily on gestures"],
-  ["SOLILOQUY", "A speech in which a character expresses private thoughts aloud"],
+  [
+    "PANTOMIME",
+    "A theatrical performance that traditionally relies heavily on gestures",
+  ],
+  [
+    "SOLILOQUY",
+    "A speech in which a character expresses private thoughts aloud",
+  ],
   ["MONOLOGUE", "A long speech delivered by a single performer"],
   ["PROSCENIUM", "The arch separating a theatre stage from its audience"],
   ["CHOREOGRAPHER", "A person who creates and arranges dance routines"],
@@ -912,10 +1188,16 @@ const entertainmentHard: Array<WordEntry> = [
   ["PHILHARMONIC", "Relating to an orchestra or society devoted to music"],
   ["COUNTERPOINT", "A musical technique involving independent melodic lines"],
   ["POLYPHONY", "Music containing multiple independent melodic voices"],
-  ["ARPEGGIO", "A musical technique involving notes of a chord played separately"],
+  [
+    "ARPEGGIO",
+    "A musical technique involving notes of a chord played separately",
+  ],
   ["CACOPHONY", "A harsh mixture of unpleasant or discordant sounds"],
   ["SYNTHESIZER", "An electronic instrument that generates or modifies sound"],
-  ["METRONOME", "A device that produces regular beats to help musicians keep time"],
+  [
+    "METRONOME",
+    "A device that produces regular beats to help musicians keep time",
+  ],
   ["LIBRETTO", "The text or script of an opera or musical"],
   ["RECITATIVE", "A style of musical delivery resembling natural speech"],
   ["INTERMISSION", "A short break between sections of a performance"],
@@ -923,21 +1205,44 @@ const entertainmentHard: Array<WordEntry> = [
   ["PROTAGONIST", "The central character in a story"],
   ["NARRATIVE", "The structure and presentation of a story"],
   ["FORESHADOWING", "A literary technique that hints at events yet to come"],
-  ["METAPHOR", "A figure of speech comparing two things without using like or as"],
-  ["ALLEGORY", "A story in which characters and events represent deeper meanings"],
-  ["SATIRE", "The use of humor or irony to criticize human behavior or society"],
+  [
+    "METAPHOR",
+    "A figure of speech comparing two things without using like or as",
+  ],
+  [
+    "ALLEGORY",
+    "A story in which characters and events represent deeper meanings",
+  ],
+  [
+    "SATIRE",
+    "The use of humor or irony to criticize human behavior or society",
+  ],
   ["PARODY", "A humorous imitation of an existing work or style"],
-  ["PASTICHE", "A creative work imitating the style of another artist or genre"],
+  [
+    "PASTICHE",
+    "A creative work imitating the style of another artist or genre",
+  ],
   ["MONTAGE", "A sequence of edited images or scenes presented together"],
-  ["STORYBOARD", "A sequence of illustrations planning the scenes of a production"],
-  ["ROTOscoping", "An animation technique involving tracing over live-action footage"],
+  [
+    "STORYBOARD",
+    "A sequence of illustrations planning the scenes of a production",
+  ],
+  [
+    "ROTOscoping",
+    "An animation technique involving tracing over live-action footage",
+  ],
   ["MOCAP", "A technique for recording the movement of people or objects"],
   ["PIXELART", "Digital artwork created using individually placed pixels"],
-  ["SPEEDRUNNING", "The practice of completing a video game as quickly as possible"],
-  ["WORLDBUILDING", "The creation of fictional settings, histories and cultures"],
+  [
+    "SPEEDRUNNING",
+    "The practice of completing a video game as quickly as possible",
+  ],
+  [
+    "WORLDBUILDING",
+    "The creation of fictional settings, histories and cultures",
+  ],
   ["LORE", "The background history and mythology of a fictional universe"],
-];
-
+]
 
 // EVERYDAY LIFE — EASY (34)
 const everydayEasy: Array<WordEntry> = [
@@ -975,7 +1280,7 @@ const everydayEasy: Array<WordEntry> = [
   ["SOCKS", "Clothing worn on your feet inside shoes"],
   ["SHIRT", "A garment covering the upper part of your body"],
   ["UMBRELLA", "Something used to protect yourself from rain"],
-];
+]
 
 // EVERYDAY LIFE — MEDIUM (34)
 const everydayMedium: Array<WordEntry> = [
@@ -1012,8 +1317,11 @@ const everydayMedium: Array<WordEntry> = [
   ["TRAFFIC", "Vehicles moving along roads and streets"],
   ["CROSSWALK", "A marked area where pedestrians can cross a road"],
   ["SIDEWALK", "A paved path alongside a road for pedestrians"],
-  ["ROUNDABOUT", "A circular road junction where traffic moves around a central island"],
-];
+  [
+    "ROUNDABOUT",
+    "A circular road junction where traffic moves around a central island",
+  ],
+]
 
 // EVERYDAY LIFE — HARD (34)
 const everydayHard: Array<WordEntry> = [
@@ -1022,9 +1330,15 @@ const everydayHard: Array<WordEntry> = [
   ["HYGROMETER", "An instrument used to measure humidity in the air"],
   ["ANEMOMETER", "An instrument used to measure wind speed"],
   ["ODOMETER", "A device that measures the distance travelled by a vehicle"],
-  ["SPEEDOMETER", "An instrument that displays how fast a vehicle is travelling"],
+  [
+    "SPEEDOMETER",
+    "An instrument that displays how fast a vehicle is travelling",
+  ],
   ["ALTIMETER", "An instrument used to measure altitude"],
-  ["CALCULATOR", "An electronic device used to perform mathematical operations"],
+  [
+    "CALCULATOR",
+    "An electronic device used to perform mathematical operations",
+  ],
   ["TYPEWRITER", "A mechanical device used to produce printed text"],
   ["SEWINGMACHINE", "An appliance used to stitch fabric together"],
   ["IRONINGBOARD", "A padded surface used when pressing clothes"],
@@ -1047,12 +1361,14 @@ const everydayHard: Array<WordEntry> = [
   ["WATERHEATER", "An appliance used to heat water for household use"],
   ["INSULATION", "Material used to reduce the transfer of heat or sound"],
   ["VENTILATION", "The movement of fresh air through an enclosed space"],
-  ["MAINTENANCE", "The regular work needed to keep something in good condition"],
+  [
+    "MAINTENANCE",
+    "The regular work needed to keep something in good condition",
+  ],
   ["RENOVATION", "The process of improving or updating an existing building"],
   ["INTERIOR", "The inside space or design of a building"],
   ["ARCHITECTURE", "The art and practice of designing buildings"],
-];
-
+]
 
 // GENERAL KNOWLEDGE — EASY (34)
 const generalEasy: Array<WordEntry> = [
@@ -1090,15 +1406,24 @@ const generalEasy: Array<WordEntry> = [
   ["LANGUAGE", "A system of communication using words or signs"],
   ["ALPHABET", "A set of letters used to write a language"],
   ["MUSEUM", "A place where historical or cultural objects are displayed"],
-];
+]
 
 // GENERAL KNOWLEDGE — MEDIUM (34)
 const generalMedium: Array<WordEntry> = [
-  ["PHILOSOPHY", "The study of fundamental questions about existence and knowledge"],
-  ["DEMOCRACY", "A system of government in which citizens have political power"],
+  [
+    "PHILOSOPHY",
+    "The study of fundamental questions about existence and knowledge",
+  ],
+  [
+    "DEMOCRACY",
+    "A system of government in which citizens have political power",
+  ],
   ["MONARCHY", "A form of government ruled by a king or queen"],
   ["REVOLUTION", "A major change in a political or social system"],
-  ["RENAISSANCE", "A European cultural movement that revived interest in classical learning"],
+  [
+    "RENAISSANCE",
+    "A European cultural movement that revived interest in classical learning",
+  ],
   ["ARCHAEOLOGY", "The study of human history through material remains"],
   ["PALEONTOLOGY", "The scientific study of prehistoric life through fossils"],
   ["ANTHROPOLOGY", "The study of human societies, cultures and development"],
@@ -1114,25 +1439,40 @@ const generalMedium: Array<WordEntry> = [
   ["ATMOSPHERE", "The layer of gases surrounding a planet"],
   ["CONTINENT", "One of the major landmasses of the Earth"],
   ["PENINSULA", "A piece of land surrounded by water on most sides"],
-  ["EQUATOR", "An imaginary line dividing Earth into northern and southern halves"],
+  [
+    "EQUATOR",
+    "An imaginary line dividing Earth into northern and southern halves",
+  ],
   ["HEMISPHERE", "One half of a sphere or the Earth"],
   ["GLACIER", "A large mass of ice that moves slowly over land"],
-  ["EARTHQUAKE", "A sudden shaking of the ground caused by movement beneath Earth's surface"],
-  ["TSUNAMI", "A series of large ocean waves often caused by underwater disturbances"],
+  [
+    "EARTHQUAKE",
+    "A sudden shaking of the ground caused by movement beneath Earth's surface",
+  ],
+  [
+    "TSUNAMI",
+    "A series of large ocean waves often caused by underwater disturbances",
+  ],
   ["HURRICANE", "A powerful tropical storm with rotating winds"],
   ["MONSOON", "A seasonal wind pattern often associated with heavy rainfall"],
   ["MIGRATION", "The movement of people or animals from one place to another"],
   ["CIVILIZATION", "A complex society with developed institutions and culture"],
   ["DYNASTY", "A sequence of rulers from the same family"],
   ["EMPIRE", "A group of territories controlled by one central authority"],
-  ["CONSTITUTION", "A fundamental document establishing the principles of government"],
+  [
+    "CONSTITUTION",
+    "A fundamental document establishing the principles of government",
+  ],
   ["DIPLOMACY", "The practice of managing relationships between countries"],
   ["MYTHOLOGY", "A collection of traditional myths belonging to a culture"],
-];
+]
 
 // GENERAL KNOWLEDGE — HARD (34)
 const generalHard: Array<WordEntry> = [
-  ["SILHOUETTE", "The dark outline of an object seen against a lighter background"],
+  [
+    "SILHOUETTE",
+    "The dark outline of an object seen against a lighter background",
+  ],
   ["ONOMATOPOEIA", "A word that imitates the sound it describes"],
   ["PALINDROME", "A word or phrase that reads the same forwards and backwards"],
   ["AMBIGUITY", "The quality of having more than one possible meaning"],
@@ -1143,7 +1483,10 @@ const generalHard: Array<WordEntry> = [
   ["NUMISMATICS", "The study or collection of coins and currency"],
   ["PHILATELY", "The study and collection of postage stamps"],
   ["HOROLOGY", "The study and measurement of timekeeping"],
-  ["EPIGRAPHY", "The study of inscriptions carved or written on durable materials"],
+  [
+    "EPIGRAPHY",
+    "The study of inscriptions carved or written on durable materials",
+  ],
   ["ICONOGRAPHY", "The study of symbols and images in art"],
   ["METEOROLOGY", "The scientific study of weather and the atmosphere"],
   ["SEISMOLOGY", "The scientific study of earthquakes"],
@@ -1154,19 +1497,34 @@ const generalHard: Array<WordEntry> = [
   ["MYCOLOGY", "The scientific study of fungi"],
   ["BOTANY", "The scientific study of plants"],
   ["ZOOLOGY", "The scientific study of animals"],
-  ["ECOLOGY", "The study of relationships between organisms and their environment"],
+  [
+    "ECOLOGY",
+    "The study of relationships between organisms and their environment",
+  ],
   ["BIODIVERSITY", "The variety of living organisms in an environment"],
   ["METAMORPHOSIS", "A major transformation in the form of an organism"],
-  ["PHOTOSYNTHESIS", "The process by which plants convert light into chemical energy"],
-  ["EVOLUTION", "The gradual change of inherited characteristics across generations"],
-  ["RELATIVITY", "A theory describing the relationship between space, time and gravity"],
+  [
+    "PHOTOSYNTHESIS",
+    "The process by which plants convert light into chemical energy",
+  ],
+  [
+    "EVOLUTION",
+    "The gradual change of inherited characteristics across generations",
+  ],
+  [
+    "RELATIVITY",
+    "A theory describing the relationship between space, time and gravity",
+  ],
   ["THERMODYNAMICS", "The branch of physics concerned with heat and energy"],
-  ["ELECTROMAGNETISM", "The branch of physics involving electric and magnetic fields"],
+  [
+    "ELECTROMAGNETISM",
+    "The branch of physics involving electric and magnetic fields",
+  ],
   ["ARCHIPELAGO", "A group or chain of islands"],
   ["STRATOSPHERE", "The atmospheric layer located above the troposphere"],
   ["BIOLUMINESCENCE", "The production of light by living organisms"],
   ["QUINTESSENCE", "The purest or most perfect example of something"],
-];
+]
 
 export const words: Array<HangmanWord> = [
   ...createCategoryWords("Animals", "easy", animalsEasy),
@@ -1208,4 +1566,4 @@ export const words: Array<HangmanWord> = [
   ...createCategoryWords("General Knowledge", "easy", generalEasy),
   ...createCategoryWords("General Knowledge", "medium", generalMedium),
   ...createCategoryWords("General Knowledge", "hard", generalHard),
-];
+]

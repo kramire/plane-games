@@ -1,17 +1,12 @@
-
 interface Props {
-  score: number;
-  bestScore: number;
-  isReady?: boolean;
-};
+  score: number
+  bestScore: number
+  isReady?: boolean
+}
 
-export function GameScore({
-  score,
-  bestScore,
-  isReady = true,
-}: Props) {
+export function GameScore({ score, bestScore, isReady = true }: Props) {
   return (
-    <div className="mb-4 grid grid-cols-2 gap-3 w-full">
+    <div className="mb-4 grid w-full grid-cols-2 gap-3">
       {[
         { label: "SCORE", value: score },
         { label: "BEST", value: bestScore },
@@ -24,11 +19,15 @@ export function GameScore({
             {item.label}
           </span>
 
-          {isReady ? <strong className="text-base font-bold text-[#454d41]">
-            {item.value.toLocaleString()}
-          </strong> : <div className="h-6 animate-pulse" />}
+          {isReady ? (
+            <strong className="text-base font-bold text-[#454d41]">
+              {item.value.toLocaleString()}
+            </strong>
+          ) : (
+            <div className="h-6 animate-pulse" />
+          )}
         </div>
       ))}
     </div>
-  );
+  )
 }
