@@ -3,12 +3,13 @@ import type { GameDefinition } from "./App.types";
 
 export const games: Array<GameDefinition> = [
   {
-    id: "solitaire",
-    title: "Solitaire",
-    description: "A classic card game",
-    category: "Cards",
-    icon: "Layers",
-    accent: "#E8EDE7",
+    id: "2048",
+    title: "2048",
+    description: "Merge numbers together",
+    category: "Puzzle",
+    icon: "Grid2X2",
+    accent: "#F3EDDF",
+    isLive: true,
   },
   {
     id: "hangman",
@@ -17,14 +18,16 @@ export const games: Array<GameDefinition> = [
     category: "Words",
     icon: "Type",
     accent: "#F1E9E5",
+    isLive: true,
   },
   {
-    id: "2048",
-    title: "2048",
-    description: "Merge numbers together",
-    category: "Puzzle",
-    icon: "Grid2X2",
-    accent: "#F3EDDF",
+    id: "solitaire",
+    title: "Solitaire",
+    description: "A classic card game",
+    category: "Cards",
+    icon: "Layers",
+    accent: "#E8EDE7",
+    isLive: false,
   },
   {
     id: "sudoku",
@@ -33,6 +36,7 @@ export const games: Array<GameDefinition> = [
     category: "Numbers",
     icon: "Hash",
     accent: "#E7EDF2",
+    isLive: false,
   },
   {
     id: "minesweeper",
@@ -41,6 +45,7 @@ export const games: Array<GameDefinition> = [
     category: "Puzzle",
     icon: "Bomb",
     accent: "#EEEAF5",
+    isLive: false,
   },
   {
     id: "snake",
@@ -49,5 +54,6 @@ export const games: Array<GameDefinition> = [
     category: "Arcade",
     icon: "Worm",
     accent: "#E8EFE7",
+    isLive: false,
   },
 ];

@@ -15,4 +15,5 @@ export interface GameDefinition {
   category: string;
   icon: GameIconName;
   accent: string;
+  isLive: boolean;
 }

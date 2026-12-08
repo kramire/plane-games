@@ -38,11 +38,11 @@ export default function HomePage() {
         </div>
 
         <div className="flex flex-col gap-3">
-          {games.map((game) => (
+          {games.map((game) => game.isLive ? (
             <Link key={game.id} href={`/${game.id}`}>
               <GameCard game={game} />
             </Link>
-          ))}
+          ) : <GameCard key={game.id} game={game} isDisabled />)}
         </div>
       </section>
     </main>
