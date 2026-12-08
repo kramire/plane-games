@@ -186,7 +186,7 @@ export function Drawing({ wrongGuesses }: Props) {
   ];
 
   return (
-    <div className="flex items-center justify-center rounded-2xl bg-[#f0f0e9] p-5">
+    <div className="flex items-center justify-center rounded-lg bg-[#f0f0e9] p-5 w-full">
       <svg
         viewBox="0 0 240 210"
         className="h-52 w-full max-w-[260px]"

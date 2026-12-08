@@ -4,6 +4,7 @@ import { Tile } from "./Tile";
 
 interface Props {
   board: BoardType;
+  isReady: boolean;
   onTouchStart: (event: React.TouchEvent<HTMLDivElement>) => void;
   onTouchEnd: (event: React.TouchEvent<HTMLDivElement>) => void;
   children?: React.ReactNode;
@@ -11,6 +12,7 @@ interface Props {
 
 export function Board({
   board,
+  isReady,
   onTouchStart,
   onTouchEnd,
   children,
@@ -25,7 +27,7 @@ export function Board({
   grid-cols-4
   grid-rows-4
   gap-2
-  rounded-[18px]
+  rounded-lg
   bg-[#b9b9a8]
   p-2.5
   touch-none
@@ -39,6 +41,7 @@ export function Board({
           <Tile
             key={`${rowIndex}-${colIndex}`}
             value={value}
+            isReady={isReady}
           />
         ))
       )}

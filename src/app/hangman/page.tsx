@@ -14,6 +14,7 @@ import { GameHeader } from "../components/GameHeader";
 import { GameButton } from "../components/GameButton";
 
 import { HINT_UNLOCK_GUESSES } from "./Hangman.logic";
+import { GameScore } from "../components/GameScore";
 
 export default function GameHangmanPage() {
   const { game, isReady, guess, newGame } = useHangman();
@@ -70,8 +71,8 @@ export default function GameHangmanPage() {
     game.wrongGuesses >= HINT_UNLOCK_GUESSES;
 
   return (
-    <main className="min-h-screen w-full px-4 py-8 text-[#343a32] sm:px-6">
-      <div className="mx-auto w-full max-w-[480px]">
+    <main className="game-page">
+      <div className="game-content">
         <GameHeader
           title="Hangman"
           subtitle="Find the hidden word before it's too late."
@@ -79,28 +80,13 @@ export default function GameHangmanPage() {
         />
 
         {/* Score */}
-        <div className="mb-5 grid grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-[#f0f0e9] p-3 text-center">
-            <p className="text-[10px] font-bold tracking-widest text-[#898e82]">
-              SCORE
-            </p>
-            <p className="mt-1 text-2xl font-bold text-[#454d41]">
-              {game.score}
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[#f0f0e9] p-3 text-center">
-            <p className="text-[10px] font-bold tracking-widest text-[#898e82]">
-              BEST
-            </p>
-            <p className="mt-1 text-2xl font-bold text-[#454d41]">
-              {game.bestScore}
-            </p>
-          </div>
-        </div>
+        <GameScore
+          score={game.score}
+          bestScore={game.bestScore}
+        />
 
         {/* Category and difficulty */}
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex items-center justify-between w-full">
           <span className="rounded-full bg-[#e8ede7] px-3 py-1.5 text-xs font-semibold text-[#71836b]">
             {game.category}
           </span>
@@ -114,7 +100,7 @@ export default function GameHangmanPage() {
         <Drawing wrongGuesses={game.wrongGuesses} />
 
         {/* Remaining guesses */}
-        <div className="my-4 flex items-center justify-between">
+        <div className="flex items-center justify-between w-full">
           <span className="text-sm text-[#858b7e]">
             Incorrect guesses
           </span>
@@ -125,7 +111,7 @@ export default function GameHangmanPage() {
         </div>
 
         {/* Word */}
-        <div className="my-7">
+        <div className="my-7 w-full">
           <WordDisplay
             word={game.word}
             guessedLetters={game.guessedLetters}
@@ -135,7 +121,7 @@ export default function GameHangmanPage() {
 
         {/* Hint */}
         {showHint && (
-          <div className="mb-6 flex items-start gap-3 rounded-xl bg-[#f0f0e9] p-4">
+          <div className="mb-6 flex items-start gap-3 rounded-xl bg-[#f0f0e9] p-4 w-full">
             <Lightbulb
               size={19}
               className="mt-0.5 shrink-0 text-[#9b9b69]"
@@ -154,7 +140,7 @@ export default function GameHangmanPage() {
 
         {/* Result */}
         {isFinished && (
-          <div className="mb-5 rounded-2xl bg-[#e8ede7] p-5 text-center">
+          <div className="mb-5 rounded-2xl bg-[#e8ede7] p-5 text-center w-full">
             {isWon ? (
               <>
                 <Trophy
@@ -189,7 +175,7 @@ export default function GameHangmanPage() {
         )}
 
         {/* Keyboard */}
-        <div className="mb-5">
+        <div className="mb-5 w-full">
           <Keyboard
             guessedLetters={game.guessedLetters}
             word={game.word}

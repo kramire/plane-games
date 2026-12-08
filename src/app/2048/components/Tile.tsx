@@ -3,10 +3,11 @@ import { TILE_COLORS } from "../2048.constants";
 
 interface Props {
   value: number;
+  isReady: boolean;
 };
 
-export function Tile({ value }: Props) {
-  if (!value) {
+export function Tile({ value, isReady }: Props) {
+  if (!value || !isReady) {
     return <div className="rounded-lg bg-[#eeeeE1]/50" />;
   }
   return (

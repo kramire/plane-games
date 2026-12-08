@@ -64,18 +64,9 @@ export default function Game2048Page() {
     }
   }
 
-  if (!isReady) {
-    return (
-      <div>
-        Preparing your game...
-      </div>
-    );
-  }
-
-
   return (
-    <main className="min-h-screen w-full px-4 py-8 text-[#343a32] sm:px-6">
-      <div className="mx-auto w-full max-w-[480px]">
+    <main className="game-page">
+      <div className="game-content">
         <GameHeader
           title="2048"
           subtitle="Join the numbers. Reach 2048."
@@ -84,10 +75,12 @@ export default function Game2048Page() {
         <GameScore
           score={game.score}
           bestScore={game.bestScore}
+          isReady={isReady}
         />
 
         <Board
           board={game.board}
+          isReady={isReady}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -111,10 +104,10 @@ export default function Game2048Page() {
           )}
         </Board>
 
-        <div className="mt-5 flex gap-3">
+        <div className="mt-5 flex gap-3 w-full">
           <GameButton
             onClick={undo}
-            disabled={!game.canUndo}
+            disabled={!game.canUndo || !isReady}
           >
             <Undo2 size={17} />
             Undo
@@ -124,6 +117,7 @@ export default function Game2048Page() {
             variant="primary"
             onClick={restart}
             className="flex-1"
+            disabled={!isReady}
           >
             <RotateCcw size={17} />
             New game
